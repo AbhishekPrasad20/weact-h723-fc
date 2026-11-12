@@ -1,0 +1,248 @@
+diff --git a/Tools/AP_Bootloader/bl_protocol.cpp b/Tools/AP_Bootloader/bl_protocol.cpp
+index 159d8d2..3b09673 100644
+--- a/Tools/AP_Bootloader/bl_protocol.cpp
++++ b/Tools/AP_Bootloader/bl_protocol.cpp
+@@ -706,7 +706,8 @@ bootloader(unsigned timeout)
+                 if (!ext_flash.start_sector_erase(sector_number, delay_ms, timeout_ms)) {
+                     goto cmd_fail;
+                 }
+-                uint32_t next_check_ms = AP_HAL::millis() + delay_ms;
++                const uint32_t erase_start_ms = AP_HAL::millis();
++                uint32_t next_check_ms = erase_start_ms + delay_ms;
+                 while (true) {
+                     cout(&pct_done, sizeof(pct_done));
+                     if (AP_HAL::millis() > next_check_ms) {
+@@ -715,7 +716,7 @@ bootloader(unsigned timeout)
+                             uprintf("PCT DONE: %d\n", pct_done);
+                             break;
+                         }
+-                        if ((AP_HAL::millis() + timeout_ms) > next_check_ms) {
++                        if (AP_HAL::millis() - erase_start_ms > timeout_ms) {
+                             // We are out of time, return error
+                             goto cmd_fail;
+                         }
+diff --git a/libraries/AP_FlashIface/AP_FlashIface_JEDEC.cpp b/libraries/AP_FlashIface/AP_FlashIface_JEDEC.cpp
+index 981e8c4..76acc35 100644
+--- a/libraries/AP_FlashIface/AP_FlashIface_JEDEC.cpp
++++ b/libraries/AP_FlashIface/AP_FlashIface_JEDEC.cpp
+@@ -49,6 +49,7 @@ static const struct supported_device supported_devices[] = {
+     {"w25q",        0xEF, 0x40, SupportedDeviceType::QuadSPI},
+     {"fm25q",       0xA1, 0x40, SupportedDeviceType::QuadSPI}, //add by FMSH FAE ，NOR Flash  FM25Q64(0xA14017) / FM25Q128A(0xA14017)/FM25Q256 (0xA14017)
+     {"w25q-dtr",    0xEF, 0x70, SupportedDeviceType::QuadSPI},
++    {"py25q",       0x85, 0x20, SupportedDeviceType::QuadSPI}, // Puya PY25Q64HA (0x852017), W25Q compatible
+ };
+ 
+ #ifdef HAL_BOOTLOADER_BUILD
+@@ -88,6 +89,7 @@ static const struct supported_device supported_devices[] = {
+ #define SFDP_PARAM_DWORD_LEN(x)             SFDP_GET_BITS(x[0], 24, 31)
+ #define SFDP_PARAM_POINTER(x)               SFDP_GET_BITS(x[1], 0, 23)
+ 
++#define SFDP_REV_1_0                        0x0100
+ #define SFDP_REV_1_5                        0x0105
+ #define SFDP_REV_1_6                        0x0106
+ // quad enable for winbond
+@@ -218,6 +220,7 @@ bool AP_FlashIface_JEDEC::detect_device()
+             Debug("Failed to read Device ID");
+             return false;
+         }
++        Debug("Device ID %02x %02x %02x", buf[0], buf[1], buf[2]);
+ 
+         if (buf[0] != supported_devices[_dev_list_idx].manufacturer_id ||
+             buf[1] != supported_devices[_dev_list_idx].device_id) {
+@@ -256,7 +259,8 @@ bool AP_FlashIface_JEDEC::detect_device()
+         }
+         // Read Revision
+         _desc.param_rev = SFDP_HDR_PARAM_REV(sfdp_header);
+-        if (_desc.param_rev != SFDP_REV_1_6 && _desc.param_rev != SFDP_REV_1_5) {
++        if (_desc.param_rev != SFDP_REV_1_6 && _desc.param_rev != SFDP_REV_1_5 &&
++            _desc.param_rev != SFDP_REV_1_0) {
+             Debug("Unsupported revision %x", (unsigned int)_desc.param_rev);
+             return false;
+         }
+@@ -475,6 +479,43 @@ bool AP_FlashIface_JEDEC::detect_device()
+             _desc.legacy_status_polling = true;
+             _desc.status_read_ins = CMD_READ_STATUS_1;
+         }
++
++        // JESD216 rev 1.0 basic tables end at DWORD 9, so there is no page
++        // size, timing, quad enable, status polling or write enable info.
++        // Only listed devices get here, so use the values common to W25Q
++        // compatible parts, with W25Q64JV typical and max timings
++        if (_desc.param_table_len < 16) {
++            _desc.page_size = 256;
++            _desc.page_count = _desc.flash_size/_desc.page_size;
++            _desc.page_prog_delay_us = 400;
++            _desc.page_prog_timeout_us = 3000;
++            for (uint8_t i = 0; i < 4; i++) {
++                const uint32_t size = _desc.erase_type[i].size;
++                if (size == 0) {
++                    continue;
++                }
++                if (size <= 4096) {
++                    _desc.erase_type[i].delay_ms = 45;
++                    _desc.erase_type[i].timeout_ms = 400;
++                } else if (size <= 32768) {
++                    _desc.erase_type[i].delay_ms = 120;
++                    _desc.erase_type[i].timeout_ms = 1600;
++                } else {
++                    _desc.erase_type[i].delay_ms = 150;
++                    _desc.erase_type[i].timeout_ms = 2000;
++                }
++            }
++            _desc.mass_erase_delay_ms = 20000;
++            _desc.mass_erase_timeout_ms = 100000;
++            _desc.write_enable_ins = 0x06;
++            _desc.wide_mode_enable = QUAD_ENABLE_B1R2;
++            _desc.legacy_status_polling = true;
++            _desc.status_read_ins = CMD_READ_STATUS_1;
++            // plain 0xEB reads with continuous read mode off
++            _desc.is_xip_supported = true;
++            _desc.entry_method = AP_FlashIface_JEDEC::XIP_ENTRY_METHOD_1;
++            Debug("SFDP rev 1.0 table, using W25Q compatible defaults");
++        }
+     }
+     initialised = true;
+     return true;
+@@ -524,7 +565,7 @@ bool AP_FlashIface_JEDEC::configure_device()
+         }
+ 
+         Debug("Device configured for 1-4-4 mode: QE bit 0x%x, fast read ins/cycles 0x%x/0x%x",
+-            _desc.quad_mode_enable, _desc.fast_read_ins, _desc.fast_read_dummy_cycles);
++            _desc.wide_mode_enable, _desc.fast_read_ins, _desc.fast_read_dummy_cycles);
+ 
+         // Hurray! We are in wide mode
+         _wide_spi_mode = WSPIMode::QuadSPI;
+diff --git a/libraries/AP_HAL_ChibiOS/hwdef/common/common_mixf.ld b/libraries/AP_HAL_ChibiOS/hwdef/common/common_mixf.ld
+index 20cd08c..07df7b2 100644
+--- a/libraries/AP_HAL_ChibiOS/hwdef/common/common_mixf.ld
++++ b/libraries/AP_HAL_ChibiOS/hwdef/common/common_mixf.ld
+@@ -73,11 +73,12 @@ SECTIONS
+     .extflash : ALIGN(4) SUBALIGN(4)
+     {
+         *(.ap_romfs*)
+-        /* moving GCS_MAVLink to ext_flash */
+-        lib/lib*.a:GCS*.*(.text* .rodata*)
+-        lib/lib*.a:AP_OSD*.*(.text* .rodata*)
+-        lib/lib*.a:AP_TempCalibration*.*(.text* .rodata*)
+-        lib/lib*.a:AP_AccelCal*.*(.text* .rodata*)
++        /* moving GCS_MAVLink to ext_flash. "lib?lib" matches both
++           lib/ and the lib\ a Windows linker reports */
++        lib?lib*.a:GCS*.*(.text* .rodata*)
++        lib?lib*.a:AP_OSD*.*(.text* .rodata*)
++        lib?lib*.a:AP_TempCalibration*.*(.text* .rodata*)
++        lib?lib*.a:AP_AccelCal*.*(.text* .rodata*)
+         *(.extflash)
+     } > ext_flash
+     __firmware_crc_ext_start__ = ADDR(.extflash);
+diff --git a/libraries/AP_HAL_ChibiOS/hwdef/common/stm32h7_type2_mcuconf.h b/libraries/AP_HAL_ChibiOS/hwdef/common/stm32h7_type2_mcuconf.h
+index ee0fa2e..9392533 100644
+--- a/libraries/AP_HAL_ChibiOS/hwdef/common/stm32h7_type2_mcuconf.h
++++ b/libraries/AP_HAL_ChibiOS/hwdef/common/stm32h7_type2_mcuconf.h
+@@ -140,6 +140,17 @@
+ #define STM32_PLLSRC                        STM32_PLLSRC_HSE_CK
+ #define STM32_CKPERSEL                      STM32_CKPERSEL_HSE_CK
+ 
++#elif STM32_HSECLK == 25000000U
++// 25MHz can't be divided down to the 2MHz reference used above, so PLL1
++// and PLL2 use 5MHz and PLL3 uses 1MHz, giving the same clocks
++#define STM32_HSE_ENABLED                   TRUE
++#define STM32_HSI_ENABLED                   FALSE
++#define STM32_PLL1_DIVM_VALUE               5
++#define STM32_PLL2_DIVM_VALUE               5
++#define STM32_PLL3_DIVM_VALUE               25
++#define STM32_PLLSRC                        STM32_PLLSRC_HSE_CK
++#define STM32_CKPERSEL                      STM32_CKPERSEL_HSE_CK
++
+ #else
+ #error "Unsupported HSE clock"
+ #endif
+@@ -174,6 +185,28 @@
+ #define STM32_PLL3_DIVN_VALUE               192
+ #define STM32_PLL3_DIVQ_VALUE               2
+ #define STM32_PLL3_DIVR_VALUE               12
++
++#elif STM32_HSECLK == 25000000U
++#ifdef HAL_CUSTOM_MCU_CLOCKRATE
++#error "Unable to configure custom clockrate"
++#endif
++// 400MHz system clock and the same peripheral clocks as above. PLL1 and
++// PLL2 run their VCOs at 800MHz in the wide range. PLL3 runs at 384MHz in
++// the medium range, which is the only one allowed with a 1MHz reference
++#define STM32_PLL1_DIVN_VALUE               160
++#define STM32_PLL1_DIVP_VALUE               2
++#define STM32_PLL1_DIVQ_VALUE               12
++#define STM32_PLL1_DIVR_VALUE               8
++
++#define STM32_PLL2_DIVN_VALUE               160
++#define STM32_PLL2_DIVP_VALUE               3
++#define STM32_PLL2_DIVQ_VALUE               10 // 80MHz for FDCAN
++#define STM32_PLL2_DIVR_VALUE               2
++
++#define STM32_PLL3_DIVN_VALUE               384
++#define STM32_PLL3_DIVP_VALUE               2
++#define STM32_PLL3_DIVQ_VALUE               2
++#define STM32_PLL3_DIVR_VALUE               12
+ #endif // clock selection
+ 
+ /*
+diff --git a/libraries/AP_HAL_ChibiOS/hwdef/scripts/STM32H723xx.py b/libraries/AP_HAL_ChibiOS/hwdef/scripts/STM32H723xx.py
+index 8b276a4..6149b82 100644
+--- a/libraries/AP_HAL_ChibiOS/hwdef/scripts/STM32H723xx.py
++++ b/libraries/AP_HAL_ChibiOS/hwdef/scripts/STM32H723xx.py
+@@ -54,7 +54,9 @@ mcu = {
+ 
+     'DEFINES' : {
+         'HAL_HAVE_HARDWARE_DOUBLE' : '1',
+-        'HAL_WITH_MCU_MONITORING' : '1',
++        # MCU monitoring needs ADC3, and the H72x/H73x ADC3 is a
++        # different ADC type that ChibiOS does not support
++        'HAL_WITH_MCU_MONITORING' : '0',
+         'STM32H7' : '1',
+     }
+ }
+diff --git a/libraries/AP_HAL_ChibiOS/hwdef/scripts/chibios_hwdef.py b/libraries/AP_HAL_ChibiOS/hwdef/scripts/chibios_hwdef.py
+index 50eab9f..0a81fc3 100644
+--- a/libraries/AP_HAL_ChibiOS/hwdef/scripts/chibios_hwdef.py
++++ b/libraries/AP_HAL_ChibiOS/hwdef/scripts/chibios_hwdef.py
+@@ -1490,6 +1490,8 @@ INCLUDE common.ld
+ ''' % (flash_base, flash_length, ram0_start, ram0_len))
+         elif int_flash_primary:
+             self.env_vars['HAS_EXTERNAL_FLASH_SECTIONS'] = 1
++            # copy_common_linkerscript() writes common_mixf.ld into the
++            # build directory as common.ld, so include it by that name
+             f.write('''/* generated ldscript.ld */
+ MEMORY
+ {
+@@ -1498,7 +1500,7 @@ MEMORY
+     ram0  : org = 0x%08x, len = %u
+ }
+ 
+-INCLUDE common_mixf.ld
++INCLUDE common.ld
+ ''' % (flash_base, flash_length, ext_flash_base, ext_flash_length, ram0_start, ram0_len))
+         else:
+             self.env_vars['HAS_EXTERNAL_FLASH_SECTIONS'] = 1
+diff --git a/libraries/AP_HAL_ChibiOS/system.cpp b/libraries/AP_HAL_ChibiOS/system.cpp
+index eabb394..62382f8 100644
+--- a/libraries/AP_HAL_ChibiOS/system.cpp
++++ b/libraries/AP_HAL_ChibiOS/system.cpp
+@@ -319,6 +319,19 @@ void __entry_hook()
+         while(true);
+     }
+ }
++
++/*
++  ChibiOS crt0 no longer calls __entry_hook, so override its weak
++  Reset_Handler to call it straight out of reset, while the core is still
++  in its reset state, then carry on with the normal ChibiOS startup
++ */
++void Reset_Handler(void);
++__attribute__((naked)) void Reset_Handler(void)
++{
++    __asm volatile(
++        "bl __entry_hook\n"
++        "b _crt0_entry\n");
++}
+ #endif
+ 
+ uint32_t chibios_rand_generate()

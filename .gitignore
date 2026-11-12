@@ -1,0 +1,11 @@
+# ArduPilot itself and the WeAct vendor repo are separate clones; the port
+# is copied into ardupilot-port/ by tools/sync_port.sh
+/ardupilot/
+/vendor/
+
+# recorded logs stay local
+/fusion/data/*
+!/fusion/data/.gitkeep
+
+__pycache__/
+*.pyc

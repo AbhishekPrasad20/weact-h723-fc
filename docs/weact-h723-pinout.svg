@@ -1,0 +1,1062 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="2090" viewBox="0 0 1720 2090" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="860" y="61.3" font-size="38" font-weight="800" fill="#111827" text-anchor="middle">WeAct MiniSTM32H723 flight controller</text>
+<text x="860" y="97.95" font-size="17" font-weight="500" fill="#4b5563" text-anchor="middle">ArduPilot Copter · WeActH723-ExtFlash (board ID 7231) · generated from hwdef.dat on 2026-11-04</text>
+<rect x="394" y="140" width="932" height="976" rx="18" fill="#1e3a5f"/>
+<rect x="765" y="158" width="190" height="84" rx="6" fill="#0b0f19"/>
+<text x="860" y="191.95" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">STM32H723VGT6</text>
+<text x="860" y="218.55" font-size="13" font-weight="500" fill="#cbd5e1" text-anchor="middle">550 MHz · 1 MB + 8 MB flash</text>
+<rect x="520" y="156" width="200" height="24" rx="12" fill="#2b4c7a"/>
+<text x="620" y="172.55" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">USB-C</text>
+<rect x="520" y="186" width="200" height="24" rx="12" fill="#2b4c7a"/>
+<text x="620" y="202.55" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">microSD slot</text>
+<rect x="520" y="216" width="200" height="24" rx="12" fill="#2b4c7a"/>
+<text x="620" y="232.55" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">8 MB OSPI flash</text>
+<rect x="1000" y="156" width="200" height="24" rx="12" fill="#2b4c7a"/>
+<text x="1100" y="172.55" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">25 MHz crystal</text>
+<rect x="1000" y="186" width="200" height="24" rx="12" fill="#2b4c7a"/>
+<text x="1100" y="202.55" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">blue LED · PE3</text>
+<rect x="1000" y="216" width="200" height="24" rx="12" fill="#2b4c7a"/>
+<text x="1100" y="232.55" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">KEY button · PC13</text>
+<text x="435" y="264.3" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">P1</text>
+<rect x="400" y="276" width="70" height="804" rx="6" fill="#0b0f19"/>
+<rect x="409" y="291" width="18" height="18" rx="2" fill="#d4a017"/>
+<circle cx="418" cy="300" r="4" fill="#5c4400"/>
+<circle cx="452" cy="300" r="9" fill="#d4a017"/>
+<circle cx="452" cy="300" r="4" fill="#5c4400"/>
+<rect x="358" y="286" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="304.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="293" y="286" width="62" height="28" rx="5" fill="#111827"/>
+<text x="324" y="304.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="40" y="286" width="250" height="28" rx="5" fill="#dbdcdf" stroke="#888c93" stroke-width="1"/>
+<text x="280" y="304.725" font-size="13.5" font-weight="600" fill="#0b1019" text-anchor="end">ground</text>
+<rect x="478" y="286" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="304.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="515" y="286" width="62" height="28" rx="5" fill="#dc2626"/>
+<text x="546" y="304.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5V</text>
+<rect x="580" y="286" width="250" height="28" rx="5" fill="#fadede" stroke="#ee9292" stroke-width="1"/>
+<text x="590" y="304.725" font-size="13.5" font-weight="600" fill="#8f1919" text-anchor="start">5 V supply</text>
+<circle cx="418" cy="336" r="9" fill="#d4a017"/>
+<circle cx="418" cy="336" r="4" fill="#5c4400"/>
+<circle cx="452" cy="336" r="9" fill="#d4a017"/>
+<circle cx="452" cy="336" r="4" fill="#5c4400"/>
+<rect x="358" y="322" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="340.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="293" y="322" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="324" y="340.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PE1</text>
+<rect x="478" y="322" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="340.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<rect x="515" y="322" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="546" y="340.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PE0</text>
+<circle cx="418" cy="372" r="9" fill="#d4a017"/>
+<circle cx="418" cy="372" r="4" fill="#5c4400"/>
+<circle cx="452" cy="372" r="9" fill="#d4a017"/>
+<circle cx="452" cy="372" r="4" fill="#5c4400"/>
+<rect x="358" y="358" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="376.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<rect x="293" y="358" width="62" height="28" rx="5" fill="#ea580c"/>
+<text x="324" y="376.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PB9</text>
+<rect x="40" y="358" width="250" height="28" rx="5" fill="#fce6db" stroke="#f4ac86" stroke-width="1"/>
+<text x="280" y="376.725" font-size="13.5" font-weight="600" fill="#983908" text-anchor="end">I2C1 SDA · baro + compass</text>
+<rect x="478" y="358" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="376.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<rect x="515" y="358" width="62" height="28" rx="5" fill="#ea580c"/>
+<text x="546" y="376.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PB8</text>
+<rect x="580" y="358" width="250" height="28" rx="5" fill="#fce6db" stroke="#f4ac86" stroke-width="1"/>
+<text x="590" y="376.725" font-size="13.5" font-weight="600" fill="#983908" text-anchor="start">I2C1 SCL · baro + compass</text>
+<circle cx="418" cy="408" r="9" fill="#d4a017"/>
+<circle cx="418" cy="408" r="4" fill="#5c4400"/>
+<circle cx="452" cy="408" r="9" fill="#d4a017"/>
+<circle cx="452" cy="408" r="4" fill="#5c4400"/>
+<rect x="358" y="394" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="412.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<rect x="293" y="394" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="324" y="412.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PB7</text>
+<rect x="478" y="394" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="412.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<rect x="515" y="394" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="546" y="412.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PB6</text>
+<rect x="580" y="394" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="590" y="412.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="start">8 MB flash (on board)</text>
+<circle cx="418" cy="444" r="9" fill="#d4a017"/>
+<circle cx="418" cy="444" r="4" fill="#5c4400"/>
+<circle cx="452" cy="444" r="9" fill="#d4a017"/>
+<circle cx="452" cy="444" r="4" fill="#5c4400"/>
+<rect x="358" y="430" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="448.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+<rect x="293" y="430" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="324" y="448.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PB5</text>
+<rect x="478" y="430" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="448.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+<rect x="515" y="430" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="546" y="448.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PB4</text>
+<circle cx="418" cy="480" r="9" fill="#d4a017"/>
+<circle cx="418" cy="480" r="4" fill="#5c4400"/>
+<circle cx="452" cy="480" r="9" fill="#d4a017"/>
+<circle cx="452" cy="480" r="4" fill="#5c4400"/>
+<rect x="358" y="466" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="484.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
+<rect x="293" y="466" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="324" y="484.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PB3</text>
+<rect x="478" y="466" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="484.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">12</text>
+<rect x="515" y="466" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="546" y="484.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PD7</text>
+<circle cx="418" cy="516" r="9" fill="#d4a017"/>
+<circle cx="418" cy="516" r="4" fill="#5c4400"/>
+<circle cx="452" cy="516" r="9" fill="#d4a017"/>
+<circle cx="452" cy="516" r="4" fill="#5c4400"/>
+<rect x="358" y="502" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="520.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">13</text>
+<rect x="293" y="502" width="62" height="28" rx="5" fill="#ca8a04"/>
+<text x="324" y="520.9" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">PD6</text>
+<rect x="40" y="502" width="250" height="28" rx="5" fill="#f7edd9" stroke="#e4c482" stroke-width="1"/>
+<text x="280" y="520.725" font-size="13.5" font-weight="600" fill="#835a03" text-anchor="end">UART2 RX · GPS (SERIAL3)</text>
+<rect x="478" y="502" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="520.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">14</text>
+<rect x="515" y="502" width="62" height="28" rx="5" fill="#ca8a04"/>
+<text x="546" y="520.9" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">PD5</text>
+<rect x="580" y="502" width="250" height="28" rx="5" fill="#f7edd9" stroke="#e4c482" stroke-width="1"/>
+<text x="590" y="520.725" font-size="13.5" font-weight="600" fill="#835a03" text-anchor="start">UART2 TX · GPS (SERIAL3)</text>
+<circle cx="418" cy="552" r="9" fill="#d4a017"/>
+<circle cx="418" cy="552" r="4" fill="#5c4400"/>
+<circle cx="452" cy="552" r="9" fill="#d4a017"/>
+<circle cx="452" cy="552" r="4" fill="#5c4400"/>
+<rect x="358" y="538" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="556.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">15</text>
+<rect x="293" y="538" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="324" y="556.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PD4</text>
+<rect x="478" y="538" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="556.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">16</text>
+<rect x="515" y="538" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="546" y="556.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PD3</text>
+<circle cx="418" cy="588" r="9" fill="#d4a017"/>
+<circle cx="418" cy="588" r="4" fill="#5c4400"/>
+<circle cx="452" cy="588" r="9" fill="#d4a017"/>
+<circle cx="452" cy="588" r="4" fill="#5c4400"/>
+<rect x="358" y="574" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="592.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">17</text>
+<rect x="293" y="574" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="324" y="592.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PD2</text>
+<rect x="40" y="574" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="280" y="592.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="end">microSD (on board)</text>
+<rect x="478" y="574" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="592.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">18</text>
+<rect x="515" y="574" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="546" y="592.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PD1</text>
+<circle cx="418" cy="624" r="9" fill="#d4a017"/>
+<circle cx="418" cy="624" r="4" fill="#5c4400"/>
+<circle cx="452" cy="624" r="9" fill="#d4a017"/>
+<circle cx="452" cy="624" r="4" fill="#5c4400"/>
+<rect x="358" y="610" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="628.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">19</text>
+<rect x="293" y="610" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="324" y="628.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PD0</text>
+<rect x="478" y="610" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="628.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">20</text>
+<rect x="515" y="610" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="546" y="628.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PC12</text>
+<rect x="580" y="610" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="590" y="628.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="start">microSD (on board)</text>
+<circle cx="418" cy="660" r="9" fill="#d4a017"/>
+<circle cx="418" cy="660" r="4" fill="#5c4400"/>
+<circle cx="452" cy="660" r="9" fill="#d4a017"/>
+<circle cx="452" cy="660" r="4" fill="#5c4400"/>
+<rect x="358" y="646" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="664.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">21</text>
+<rect x="293" y="646" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="324" y="664.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PC11</text>
+<rect x="40" y="646" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="280" y="664.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="end">microSD (on board)</text>
+<rect x="478" y="646" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="664.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">22</text>
+<rect x="515" y="646" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="546" y="664.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PC10</text>
+<rect x="580" y="646" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="590" y="664.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="start">microSD (on board)</text>
+<circle cx="418" cy="696" r="9" fill="#d4a017"/>
+<circle cx="418" cy="696" r="4" fill="#5c4400"/>
+<circle cx="452" cy="696" r="9" fill="#d4a017"/>
+<circle cx="452" cy="696" r="4" fill="#5c4400"/>
+<rect x="358" y="682" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="700.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">23</text>
+<rect x="293" y="682" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="324" y="700.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PA15</text>
+<rect x="478" y="682" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="700.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">24</text>
+<rect x="515" y="682" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="546" y="700.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA12</text>
+<rect x="580" y="682" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="590" y="700.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="start">USB-C D+ (on board)</text>
+<circle cx="418" cy="732" r="9" fill="#d4a017"/>
+<circle cx="418" cy="732" r="4" fill="#5c4400"/>
+<circle cx="452" cy="732" r="9" fill="#d4a017"/>
+<circle cx="452" cy="732" r="4" fill="#5c4400"/>
+<rect x="358" y="718" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="736.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">25</text>
+<rect x="293" y="718" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="324" y="736.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA11</text>
+<rect x="40" y="718" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="280" y="736.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="end">USB-C D- (on board)</text>
+<rect x="478" y="718" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="736.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">26</text>
+<rect x="515" y="718" width="62" height="28" rx="5" fill="#0891b2"/>
+<text x="546" y="736.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA10</text>
+<rect x="580" y="718" width="250" height="28" rx="5" fill="#daeef3" stroke="#84c8d8" stroke-width="1"/>
+<text x="590" y="736.725" font-size="13.5" font-weight="600" fill="#055e74" text-anchor="start">UART1 RX · Telem1 (SERIAL1)</text>
+<circle cx="418" cy="768" r="9" fill="#d4a017"/>
+<circle cx="418" cy="768" r="4" fill="#5c4400"/>
+<circle cx="452" cy="768" r="9" fill="#d4a017"/>
+<circle cx="452" cy="768" r="4" fill="#5c4400"/>
+<rect x="358" y="754" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="772.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">27</text>
+<rect x="293" y="754" width="62" height="28" rx="5" fill="#0891b2"/>
+<text x="324" y="772.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA9</text>
+<rect x="40" y="754" width="250" height="28" rx="5" fill="#daeef3" stroke="#84c8d8" stroke-width="1"/>
+<text x="280" y="772.725" font-size="13.5" font-weight="600" fill="#055e74" text-anchor="end">UART1 TX · Telem1 (SERIAL1)</text>
+<rect x="478" y="754" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="772.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">28</text>
+<rect x="515" y="754" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="546" y="772.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PA8</text>
+<circle cx="418" cy="804" r="9" fill="#d4a017"/>
+<circle cx="418" cy="804" r="4" fill="#5c4400"/>
+<circle cx="452" cy="804" r="9" fill="#d4a017"/>
+<circle cx="452" cy="804" r="4" fill="#5c4400"/>
+<rect x="358" y="790" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="808.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">29</text>
+<rect x="293" y="790" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="324" y="808.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PC9</text>
+<rect x="40" y="790" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="280" y="808.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="end">microSD (on board)</text>
+<rect x="478" y="790" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="808.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">30</text>
+<rect x="515" y="790" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="546" y="808.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PC8</text>
+<rect x="580" y="790" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="590" y="808.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="start">microSD (on board)</text>
+<circle cx="418" cy="840" r="9" fill="#d4a017"/>
+<circle cx="418" cy="840" r="4" fill="#5c4400"/>
+<circle cx="452" cy="840" r="9" fill="#d4a017"/>
+<circle cx="452" cy="840" r="4" fill="#5c4400"/>
+<rect x="358" y="826" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="844.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">31</text>
+<rect x="293" y="826" width="62" height="28" rx="5" fill="#16a34a"/>
+<text x="324" y="844.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PC7</text>
+<rect x="40" y="826" width="250" height="28" rx="5" fill="#dcf1e4" stroke="#8ad1a4" stroke-width="1"/>
+<text x="280" y="844.725" font-size="13.5" font-weight="600" fill="#0e6a30" text-anchor="end">UART6 RX · ELRS (SERIAL4)</text>
+<rect x="478" y="826" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="844.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">32</text>
+<rect x="515" y="826" width="62" height="28" rx="5" fill="#16a34a"/>
+<text x="546" y="844.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PC6</text>
+<rect x="580" y="826" width="250" height="28" rx="5" fill="#dcf1e4" stroke="#8ad1a4" stroke-width="1"/>
+<text x="590" y="844.725" font-size="13.5" font-weight="600" fill="#0e6a30" text-anchor="start">UART6 TX · ELRS (SERIAL4)</text>
+<circle cx="418" cy="876" r="9" fill="#d4a017"/>
+<circle cx="418" cy="876" r="4" fill="#5c4400"/>
+<circle cx="452" cy="876" r="9" fill="#d4a017"/>
+<circle cx="452" cy="876" r="4" fill="#5c4400"/>
+<rect x="358" y="862" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="880.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">33</text>
+<rect x="293" y="862" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="324" y="880.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PD15</text>
+<rect x="478" y="862" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="880.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">34</text>
+<rect x="515" y="862" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="546" y="880.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PD14</text>
+<circle cx="418" cy="912" r="9" fill="#d4a017"/>
+<circle cx="418" cy="912" r="4" fill="#5c4400"/>
+<circle cx="452" cy="912" r="9" fill="#d4a017"/>
+<circle cx="452" cy="912" r="4" fill="#5c4400"/>
+<rect x="358" y="898" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="916.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">35</text>
+<rect x="293" y="898" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="324" y="916.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PD13</text>
+<rect x="40" y="898" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="280" y="916.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="end">8 MB flash (on board)</text>
+<rect x="478" y="898" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="916.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">36</text>
+<rect x="515" y="898" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="546" y="916.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PD12</text>
+<rect x="580" y="898" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="590" y="916.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="start">8 MB flash (on board)</text>
+<circle cx="418" cy="948" r="9" fill="#d4a017"/>
+<circle cx="418" cy="948" r="4" fill="#5c4400"/>
+<circle cx="452" cy="948" r="9" fill="#d4a017"/>
+<circle cx="452" cy="948" r="4" fill="#5c4400"/>
+<rect x="358" y="934" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="952.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">37</text>
+<rect x="293" y="934" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="324" y="952.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PD11</text>
+<rect x="40" y="934" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="280" y="952.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="end">8 MB flash (on board)</text>
+<rect x="478" y="934" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="952.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">38</text>
+<rect x="515" y="934" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="546" y="952.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PD10</text>
+<circle cx="418" cy="984" r="9" fill="#d4a017"/>
+<circle cx="418" cy="984" r="4" fill="#5c4400"/>
+<circle cx="452" cy="984" r="9" fill="#d4a017"/>
+<circle cx="452" cy="984" r="4" fill="#5c4400"/>
+<rect x="358" y="970" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="988.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">39</text>
+<rect x="293" y="970" width="62" height="28" rx="5" fill="#0891b2"/>
+<text x="324" y="988.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PD9</text>
+<rect x="40" y="970" width="250" height="28" rx="5" fill="#daeef3" stroke="#84c8d8" stroke-width="1"/>
+<text x="280" y="988.725" font-size="13.5" font-weight="600" fill="#055e74" text-anchor="end">UART3 RX · Telem2 (SERIAL2)</text>
+<rect x="478" y="970" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="988.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">40</text>
+<rect x="515" y="970" width="62" height="28" rx="5" fill="#0891b2"/>
+<text x="546" y="988.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PD8</text>
+<rect x="580" y="970" width="250" height="28" rx="5" fill="#daeef3" stroke="#84c8d8" stroke-width="1"/>
+<text x="590" y="988.725" font-size="13.5" font-weight="600" fill="#055e74" text-anchor="start">UART3 TX · Telem2 (SERIAL2)</text>
+<circle cx="418" cy="1020" r="9" fill="#d4a017"/>
+<circle cx="418" cy="1020" r="4" fill="#5c4400"/>
+<circle cx="452" cy="1020" r="9" fill="#d4a017"/>
+<circle cx="452" cy="1020" r="4" fill="#5c4400"/>
+<rect x="358" y="1006" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="1024.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">41</text>
+<rect x="293" y="1006" width="62" height="28" rx="5" fill="#2563eb"/>
+<text x="324" y="1024.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PB15</text>
+<rect x="40" y="1006" width="250" height="28" rx="5" fill="#dee8fc" stroke="#92b1f5" stroke-width="1"/>
+<text x="280" y="1024.72" font-size="13.5" font-weight="600" fill="#184099" text-anchor="end">SPI2 MOSI · IMU2</text>
+<rect x="478" y="1006" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="1024.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">42</text>
+<rect x="515" y="1006" width="62" height="28" rx="5" fill="#2563eb"/>
+<text x="546" y="1024.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PB14</text>
+<rect x="580" y="1006" width="250" height="28" rx="5" fill="#dee8fc" stroke="#92b1f5" stroke-width="1"/>
+<text x="590" y="1024.72" font-size="13.5" font-weight="600" fill="#184099" text-anchor="start">SPI2 MISO · IMU2</text>
+<circle cx="418" cy="1056" r="9" fill="#d4a017"/>
+<circle cx="418" cy="1056" r="4" fill="#5c4400"/>
+<circle cx="452" cy="1056" r="9" fill="#d4a017"/>
+<circle cx="452" cy="1056" r="4" fill="#5c4400"/>
+<rect x="358" y="1042" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="375" y="1060.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">43</text>
+<rect x="293" y="1042" width="62" height="28" rx="5" fill="#2563eb"/>
+<text x="324" y="1060.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PB13</text>
+<rect x="40" y="1042" width="250" height="28" rx="5" fill="#dee8fc" stroke="#92b1f5" stroke-width="1"/>
+<text x="280" y="1060.72" font-size="13.5" font-weight="600" fill="#184099" text-anchor="end">SPI2 SCK · IMU2</text>
+<rect x="478" y="1042" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="495" y="1060.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">44</text>
+<rect x="515" y="1042" width="62" height="28" rx="5" fill="#2563eb"/>
+<text x="546" y="1060.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PB12</text>
+<rect x="580" y="1042" width="250" height="28" rx="5" fill="#dee8fc" stroke="#92b1f5" stroke-width="1"/>
+<text x="590" y="1060.72" font-size="13.5" font-weight="600" fill="#184099" text-anchor="start">SPI2 CS · IMU2</text>
+<text x="1285" y="264.3" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">P2</text>
+<rect x="1250" y="276" width="70" height="804" rx="6" fill="#0b0f19"/>
+<rect x="1259" y="291" width="18" height="18" rx="2" fill="#d4a017"/>
+<circle cx="1268" cy="300" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="300" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="300" r="4" fill="#5c4400"/>
+<rect x="1208" y="286" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="304.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="1143" y="286" width="62" height="28" rx="5" fill="#111827"/>
+<text x="1174" y="304.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="890" y="286" width="250" height="28" rx="5" fill="#dbdcdf" stroke="#888c93" stroke-width="1"/>
+<text x="1130" y="304.725" font-size="13.5" font-weight="600" fill="#0b1019" text-anchor="end">ground</text>
+<rect x="1328" y="286" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="304.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="1365" y="286" width="62" height="28" rx="5" fill="#dc2626"/>
+<text x="1396" y="304.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3V3</text>
+<rect x="1430" y="286" width="250" height="28" rx="5" fill="#fadede" stroke="#ee9292" stroke-width="1"/>
+<text x="1440" y="304.725" font-size="13.5" font-weight="600" fill="#8f1919" text-anchor="start">3.3 V supply</text>
+<circle cx="1268" cy="336" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="336" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="336" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="336" r="4" fill="#5c4400"/>
+<rect x="1208" y="322" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="340.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="1143" y="322" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="1174" y="340.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PE2</text>
+<rect x="890" y="322" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="1130" y="340.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="end">8 MB flash (on board)</text>
+<rect x="1328" y="322" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="340.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<rect x="1365" y="322" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="1396" y="340.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PE3</text>
+<rect x="1430" y="322" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="1440" y="340.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="start">blue LED (on board)</text>
+<circle cx="1268" cy="372" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="372" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="372" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="372" r="4" fill="#5c4400"/>
+<rect x="1208" y="358" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="376.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<rect x="1143" y="358" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1174" y="376.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PE4</text>
+<rect x="1328" y="358" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="376.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<rect x="1365" y="358" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1396" y="376.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PE5</text>
+<circle cx="1268" cy="408" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="408" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="408" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="408" r="4" fill="#5c4400"/>
+<rect x="1208" y="394" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="412.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<rect x="1143" y="394" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1174" y="412.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PE6</text>
+<rect x="1328" y="394" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="412.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<rect x="1365" y="394" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="1396" y="412.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">VBAT</text>
+<rect x="1430" y="394" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="1440" y="412.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="start">RTC backup battery</text>
+<circle cx="1268" cy="444" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="444" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="444" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="444" r="4" fill="#5c4400"/>
+<rect x="1208" y="430" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="448.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+<rect x="1143" y="430" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="1174" y="448.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PC13</text>
+<rect x="890" y="430" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="1130" y="448.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="end">KEY button (on board)</text>
+<rect x="1328" y="430" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="448.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+<rect x="1365" y="430" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="1396" y="448.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">NRST</text>
+<rect x="1430" y="430" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="1440" y="448.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="start">reset button</text>
+<circle cx="1268" cy="480" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="480" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="480" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="480" r="4" fill="#5c4400"/>
+<rect x="1208" y="466" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="484.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
+<rect x="1143" y="466" width="62" height="28" rx="5" fill="#78350f"/>
+<text x="1174" y="484.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PC0</text>
+<rect x="890" y="466" width="250" height="28" rx="5" fill="#ebe1db" stroke="#bc9a87" stroke-width="1"/>
+<text x="1130" y="484.725" font-size="13.5" font-weight="600" fill="#4e220a" text-anchor="end">Battery voltage · ADC</text>
+<rect x="1328" y="466" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="484.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">12</text>
+<rect x="1365" y="466" width="62" height="28" rx="5" fill="#78350f"/>
+<text x="1396" y="484.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PC1</text>
+<rect x="1430" y="466" width="250" height="28" rx="5" fill="#ebe1db" stroke="#bc9a87" stroke-width="1"/>
+<text x="1440" y="484.725" font-size="13.5" font-weight="600" fill="#4e220a" text-anchor="start">Battery current · ADC</text>
+<circle cx="1268" cy="516" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="516" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="516" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="516" r="4" fill="#5c4400"/>
+<rect x="1208" y="502" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="520.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">13</text>
+<rect x="1143" y="502" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1174" y="520.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PC2</text>
+<rect x="1328" y="502" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="520.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">14</text>
+<rect x="1365" y="502" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1396" y="520.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PC3</text>
+<circle cx="1268" cy="552" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="552" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="552" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="552" r="4" fill="#5c4400"/>
+<rect x="1208" y="538" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="556.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">15</text>
+<rect x="1143" y="538" width="62" height="28" rx="5" fill="#111827"/>
+<text x="1174" y="556.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="890" y="538" width="250" height="28" rx="5" fill="#dbdcdf" stroke="#888c93" stroke-width="1"/>
+<text x="1130" y="556.725" font-size="13.5" font-weight="600" fill="#0b1019" text-anchor="end">ground</text>
+<rect x="1328" y="538" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="556.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">16</text>
+<rect x="1365" y="538" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="1396" y="556.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">VREF+</text>
+<rect x="1430" y="538" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="1440" y="556.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="start">ADC reference</text>
+<circle cx="1268" cy="588" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="588" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="588" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="588" r="4" fill="#5c4400"/>
+<rect x="1208" y="574" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="592.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">17</text>
+<rect x="1143" y="574" width="62" height="28" rx="5" fill="#c026d3"/>
+<text x="1174" y="592.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA0</text>
+<rect x="890" y="574" width="250" height="28" rx="5" fill="#f6def8" stroke="#e092e9" stroke-width="1"/>
+<text x="1130" y="592.725" font-size="13.5" font-weight="600" fill="#7d1989" text-anchor="end">Motor 3 · TIM2_CH1</text>
+<rect x="1328" y="574" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="592.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">18</text>
+<rect x="1365" y="574" width="62" height="28" rx="5" fill="#c026d3"/>
+<text x="1396" y="592.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA1</text>
+<rect x="1430" y="574" width="250" height="28" rx="5" fill="#f6def8" stroke="#e092e9" stroke-width="1"/>
+<text x="1440" y="592.725" font-size="13.5" font-weight="600" fill="#7d1989" text-anchor="start">Motor 4 · TIM2_CH2</text>
+<circle cx="1268" cy="624" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="624" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="624" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="624" r="4" fill="#5c4400"/>
+<rect x="1208" y="610" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="628.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">19</text>
+<rect x="1143" y="610" width="62" height="28" rx="5" fill="#c026d3"/>
+<text x="1174" y="628.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA2</text>
+<rect x="890" y="610" width="250" height="28" rx="5" fill="#f6def8" stroke="#e092e9" stroke-width="1"/>
+<text x="1130" y="628.725" font-size="13.5" font-weight="600" fill="#7d1989" text-anchor="end">Motor 5 · TIM2_CH3</text>
+<rect x="1328" y="610" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="628.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">20</text>
+<rect x="1365" y="610" width="62" height="28" rx="5" fill="#c026d3"/>
+<text x="1396" y="628.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA3</text>
+<rect x="1430" y="610" width="250" height="28" rx="5" fill="#f6def8" stroke="#e092e9" stroke-width="1"/>
+<text x="1440" y="628.725" font-size="13.5" font-weight="600" fill="#7d1989" text-anchor="start">Motor 6 · TIM2_CH4</text>
+<circle cx="1268" cy="660" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="660" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="660" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="660" r="4" fill="#5c4400"/>
+<rect x="1208" y="646" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="664.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">21</text>
+<rect x="1143" y="646" width="62" height="28" rx="5" fill="#7c3aed"/>
+<text x="1174" y="664.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA4</text>
+<rect x="890" y="646" width="250" height="28" rx="5" fill="#ebe1fc" stroke="#be9cf6" stroke-width="1"/>
+<text x="1130" y="664.725" font-size="13.5" font-weight="600" fill="#51269a" text-anchor="end">SPI1 CS · IMU1</text>
+<rect x="1328" y="646" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="664.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">22</text>
+<rect x="1365" y="646" width="62" height="28" rx="5" fill="#7c3aed"/>
+<text x="1396" y="664.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA5</text>
+<rect x="1430" y="646" width="250" height="28" rx="5" fill="#ebe1fc" stroke="#be9cf6" stroke-width="1"/>
+<text x="1440" y="664.725" font-size="13.5" font-weight="600" fill="#51269a" text-anchor="start">SPI1 SCK · IMU1</text>
+<circle cx="1268" cy="696" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="696" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="696" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="696" r="4" fill="#5c4400"/>
+<rect x="1208" y="682" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="700.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">23</text>
+<rect x="1143" y="682" width="62" height="28" rx="5" fill="#7c3aed"/>
+<text x="1174" y="700.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA6</text>
+<rect x="890" y="682" width="250" height="28" rx="5" fill="#ebe1fc" stroke="#be9cf6" stroke-width="1"/>
+<text x="1130" y="700.725" font-size="13.5" font-weight="600" fill="#51269a" text-anchor="end">SPI1 MISO · IMU1</text>
+<rect x="1328" y="682" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="700.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">24</text>
+<rect x="1365" y="682" width="62" height="28" rx="5" fill="#7c3aed"/>
+<text x="1396" y="700.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PA7</text>
+<rect x="1430" y="682" width="250" height="28" rx="5" fill="#ebe1fc" stroke="#be9cf6" stroke-width="1"/>
+<text x="1440" y="700.725" font-size="13.5" font-weight="600" fill="#51269a" text-anchor="start">SPI1 MOSI · IMU1</text>
+<circle cx="1268" cy="732" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="732" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="732" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="732" r="4" fill="#5c4400"/>
+<rect x="1208" y="718" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="736.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">25</text>
+<rect x="1143" y="718" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1174" y="736.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PC4</text>
+<rect x="1328" y="718" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="736.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">26</text>
+<rect x="1365" y="718" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1396" y="736.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PC5</text>
+<circle cx="1268" cy="768" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="768" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="768" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="768" r="4" fill="#5c4400"/>
+<rect x="1208" y="754" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="772.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">27</text>
+<rect x="1143" y="754" width="62" height="28" rx="5" fill="#c026d3"/>
+<text x="1174" y="772.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PB0</text>
+<rect x="890" y="754" width="250" height="28" rx="5" fill="#f6def8" stroke="#e092e9" stroke-width="1"/>
+<text x="1130" y="772.725" font-size="13.5" font-weight="600" fill="#7d1989" text-anchor="end">Motor 1 · TIM3_CH3</text>
+<rect x="1328" y="754" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="772.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">28</text>
+<rect x="1365" y="754" width="62" height="28" rx="5" fill="#c026d3"/>
+<text x="1396" y="772.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PB1</text>
+<rect x="1430" y="754" width="250" height="28" rx="5" fill="#f6def8" stroke="#e092e9" stroke-width="1"/>
+<text x="1440" y="772.725" font-size="13.5" font-weight="600" fill="#7d1989" text-anchor="start">Motor 2 · TIM3_CH4</text>
+<circle cx="1268" cy="804" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="804" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="804" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="804" r="4" fill="#5c4400"/>
+<rect x="1208" y="790" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="808.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">29</text>
+<rect x="1143" y="790" width="62" height="28" rx="5" fill="#6b7280"/>
+<text x="1174" y="808.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PB2</text>
+<rect x="890" y="790" width="250" height="28" rx="5" fill="#e9eaec" stroke="#b5b8c0" stroke-width="1"/>
+<text x="1130" y="808.725" font-size="13.5" font-weight="600" fill="#464a53" text-anchor="end">8 MB flash (on board)</text>
+<rect x="1328" y="790" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="808.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">30</text>
+<rect x="1365" y="790" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1396" y="808.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PE7</text>
+<circle cx="1268" cy="840" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="840" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="840" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="840" r="4" fill="#5c4400"/>
+<rect x="1208" y="826" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="844.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">31</text>
+<rect x="1143" y="826" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1174" y="844.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PE8</text>
+<rect x="1328" y="826" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="844.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">32</text>
+<rect x="1365" y="826" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1396" y="844.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PE9</text>
+<circle cx="1268" cy="876" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="876" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="876" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="876" r="4" fill="#5c4400"/>
+<rect x="1208" y="862" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="880.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">33</text>
+<rect x="1143" y="862" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1174" y="880.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PE10</text>
+<rect x="1328" y="862" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="880.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">34</text>
+<rect x="1365" y="862" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1396" y="880.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PE11</text>
+<circle cx="1268" cy="912" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="912" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="912" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="912" r="4" fill="#5c4400"/>
+<rect x="1208" y="898" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="916.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">35</text>
+<rect x="1143" y="898" width="62" height="28" rx="5" fill="#0d9488"/>
+<text x="1174" y="916.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PE12</text>
+<rect x="890" y="898" width="250" height="28" rx="5" fill="#dbefed" stroke="#86cac4" stroke-width="1"/>
+<text x="1130" y="916.725" font-size="13.5" font-weight="600" fill="#086058" text-anchor="end">SPI4 SCK · IMU3</text>
+<rect x="1328" y="898" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="916.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">36</text>
+<rect x="1365" y="898" width="62" height="28" rx="5" fill="#0d9488"/>
+<text x="1396" y="916.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PE13</text>
+<rect x="1430" y="898" width="250" height="28" rx="5" fill="#dbefed" stroke="#86cac4" stroke-width="1"/>
+<text x="1440" y="916.725" font-size="13.5" font-weight="600" fill="#086058" text-anchor="start">SPI4 MISO · IMU3</text>
+<circle cx="1268" cy="948" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="948" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="948" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="948" r="4" fill="#5c4400"/>
+<rect x="1208" y="934" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="952.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">37</text>
+<rect x="1143" y="934" width="62" height="28" rx="5" fill="#0d9488"/>
+<text x="1174" y="952.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PE14</text>
+<rect x="890" y="934" width="250" height="28" rx="5" fill="#dbefed" stroke="#86cac4" stroke-width="1"/>
+<text x="1130" y="952.725" font-size="13.5" font-weight="600" fill="#086058" text-anchor="end">SPI4 MOSI · IMU3</text>
+<rect x="1328" y="934" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="952.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">38</text>
+<rect x="1365" y="934" width="62" height="28" rx="5" fill="#0d9488"/>
+<text x="1396" y="952.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PE15</text>
+<rect x="1430" y="934" width="250" height="28" rx="5" fill="#dbefed" stroke="#86cac4" stroke-width="1"/>
+<text x="1440" y="952.725" font-size="13.5" font-weight="600" fill="#086058" text-anchor="start">SPI4 CS · IMU3</text>
+<circle cx="1268" cy="984" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="984" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="984" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="984" r="4" fill="#5c4400"/>
+<rect x="1208" y="970" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="988.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">39</text>
+<rect x="1143" y="970" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1174" y="988.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PB10</text>
+<rect x="1328" y="970" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="988.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">40</text>
+<rect x="1365" y="970" width="62" height="28" rx="5" fill="#e5e7eb"/>
+<text x="1396" y="988.9" font-size="14" font-weight="700" fill="#4b5563" text-anchor="middle">PB11</text>
+<circle cx="1268" cy="1020" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="1020" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="1020" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="1020" r="4" fill="#5c4400"/>
+<rect x="1208" y="1006" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="1024.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">41</text>
+<rect x="1143" y="1006" width="62" height="28" rx="5" fill="#dc2626"/>
+<text x="1174" y="1024.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3V3</text>
+<rect x="890" y="1006" width="250" height="28" rx="5" fill="#fadede" stroke="#ee9292" stroke-width="1"/>
+<text x="1130" y="1024.72" font-size="13.5" font-weight="600" fill="#8f1919" text-anchor="end">3.3 V supply</text>
+<rect x="1328" y="1006" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="1024.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">42</text>
+<rect x="1365" y="1006" width="62" height="28" rx="5" fill="#dc2626"/>
+<text x="1396" y="1024.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5V</text>
+<rect x="1430" y="1006" width="250" height="28" rx="5" fill="#fadede" stroke="#ee9292" stroke-width="1"/>
+<text x="1440" y="1024.72" font-size="13.5" font-weight="600" fill="#8f1919" text-anchor="start">5 V supply</text>
+<circle cx="1268" cy="1056" r="9" fill="#d4a017"/>
+<circle cx="1268" cy="1056" r="4" fill="#5c4400"/>
+<circle cx="1302" cy="1056" r="9" fill="#d4a017"/>
+<circle cx="1302" cy="1056" r="4" fill="#5c4400"/>
+<rect x="1208" y="1042" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1225" y="1060.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">43</text>
+<rect x="1143" y="1042" width="62" height="28" rx="5" fill="#111827"/>
+<text x="1174" y="1060.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="890" y="1042" width="250" height="28" rx="5" fill="#dbdcdf" stroke="#888c93" stroke-width="1"/>
+<text x="1130" y="1060.72" font-size="13.5" font-weight="600" fill="#0b1019" text-anchor="end">ground</text>
+<rect x="1328" y="1042" width="34" height="28" rx="5" fill="#1f2937"/>
+<text x="1345" y="1060.55" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">44</text>
+<rect x="1365" y="1042" width="62" height="28" rx="5" fill="#111827"/>
+<text x="1396" y="1060.9" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="1430" y="1042" width="250" height="28" rx="5" fill="#dbdcdf" stroke="#888c93" stroke-width="1"/>
+<text x="1440" y="1060.72" font-size="13.5" font-weight="600" fill="#0b1019" text-anchor="start">ground</text>
+<text x="860" y="1096.55" font-size="13" font-weight="600" fill="#cbd5e1" text-anchor="middle">■ = pin 1</text>
+<rect x="40" y="1137" width="18" height="26" rx="4" fill="#dc2626"/>
+<text x="66" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Power</text>
+<rect x="115" y="1137" width="18" height="26" rx="4" fill="#111827"/>
+<text x="141" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Ground</text>
+<rect x="197" y="1137" width="18" height="26" rx="4" fill="#7c3aed"/>
+<text x="223" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">IMU1 (SPI1)</text>
+<rect x="314" y="1137" width="18" height="26" rx="4" fill="#2563eb"/>
+<text x="340" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">IMU2 (SPI2)</text>
+<rect x="431" y="1137" width="18" height="26" rx="4" fill="#0d9488"/>
+<text x="457" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">IMU3 (SPI4)</text>
+<rect x="548" y="1137" width="18" height="26" rx="4" fill="#16a34a"/>
+<text x="574" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">RC receiver</text>
+<rect x="665" y="1137" width="18" height="26" rx="4" fill="#ca8a04"/>
+<text x="691" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">GPS</text>
+<rect x="726" y="1137" width="18" height="26" rx="4" fill="#0891b2"/>
+<text x="752" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Telemetry</text>
+<rect x="829" y="1137" width="18" height="26" rx="4" fill="#ea580c"/>
+<text x="855" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">I2C: baro + compass</text>
+<rect x="1002" y="1137" width="18" height="26" rx="4" fill="#c026d3"/>
+<text x="1028" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Motors</text>
+<rect x="1084" y="1137" width="18" height="26" rx="4" fill="#78350f"/>
+<text x="1110" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Battery sensing</text>
+<rect x="1229" y="1137" width="18" height="26" rx="4" fill="#6b7280"/>
+<text x="1255" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Used on the board: leave alone</text>
+<rect x="1479" y="1137" width="18" height="26" rx="4" fill="#e5e7eb"/>
+<text x="1505" y="1154.9" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Free</text>
+<rect x="40" y="1190" width="395" height="264" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="40" y="1190" width="395" height="40" rx="10" fill="#7c3aed"/>
+<rect x="40" y="1220" width="395" height="10" rx="0" fill="#7c3aed"/>
+<text x="54" y="1215.95" font-size="17" font-weight="800" fill="#ffffff" text-anchor="start">IMU1 · BMI160</text>
+<rect x="323" y="1198" width="100" height="24" rx="12" fill="#ffffff"/>
+<text x="373" y="1214.38" font-size="12.5" font-weight="700" fill="#15803d" text-anchor="middle">✓ connected</text>
+<text x="54" y="1250.55" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start">SPI1 · the reference IMU, X arrow = nose</text>
+<text x="54" y="1281.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">VCC</text>
+<text x="190" y="1281.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1264" width="64" height="24" rx="4" fill="#dc2626"/>
+<text x="389" y="1280.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">3V3</text>
+<rect x="247" y="1264" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1280.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-2, P2-41</text>
+<text x="54" y="1309.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">GND</text>
+<text x="190" y="1309.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1292" width="64" height="24" rx="4" fill="#111827"/>
+<text x="389" y="1308.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="247" y="1292" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1308.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">any GND</text>
+<text x="54" y="1337.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SCL  (SCK)</text>
+<text x="190" y="1337.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1320" width="64" height="24" rx="4" fill="#7c3aed"/>
+<text x="389" y="1336.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PA5</text>
+<rect x="247" y="1320" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1336.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-22</text>
+<text x="54" y="1365.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SDA  (MOSI)</text>
+<text x="190" y="1365.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1348" width="64" height="24" rx="4" fill="#7c3aed"/>
+<text x="389" y="1364.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PA7</text>
+<rect x="247" y="1348" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1364.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-24</text>
+<text x="54" y="1393.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SA0  (MISO)</text>
+<text x="190" y="1393.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1376" width="64" height="24" rx="4" fill="#7c3aed"/>
+<text x="389" y="1392.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PA6</text>
+<rect x="247" y="1376" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1392.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-23</text>
+<text x="54" y="1421.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">CS</text>
+<text x="190" y="1421.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1404" width="64" height="24" rx="4" fill="#7c3aed"/>
+<text x="389" y="1420.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PA4</text>
+<rect x="247" y="1404" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1420.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-21</text>
+<rect x="455" y="1190" width="395" height="264" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<rect x="455" y="1190" width="395" height="40" rx="10" fill="#2563eb"/>
+<rect x="455" y="1220" width="395" height="10" rx="0" fill="#2563eb"/>
+<text x="469" y="1215.95" font-size="17" font-weight="800" fill="#ffffff" text-anchor="start">IMU2 · BMI160</text>
+<rect x="738" y="1198" width="100" height="24" rx="12" fill="#ffffff"/>
+<text x="788" y="1214.38" font-size="12.5" font-weight="700" fill="#15803d" text-anchor="middle">✓ connected</text>
+<text x="469" y="1250.55" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start">SPI2 · turned 90° (CUST_ROT1)</text>
+<text x="469" y="1281.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">VCC</text>
+<text x="605" y="1281.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="772" y="1264" width="64" height="24" rx="4" fill="#dc2626"/>
+<text x="804" y="1280.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">3V3</text>
+<rect x="662" y="1264" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="714" y="1280.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-2, P2-41</text>
+<text x="469" y="1309.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">GND</text>
+<text x="605" y="1309.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="772" y="1292" width="64" height="24" rx="4" fill="#111827"/>
+<text x="804" y="1308.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="662" y="1292" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="714" y="1308.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">any GND</text>
+<text x="469" y="1337.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SCL  (SCK)</text>
+<text x="605" y="1337.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="772" y="1320" width="64" height="24" rx="4" fill="#2563eb"/>
+<text x="804" y="1336.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PB13</text>
+<rect x="662" y="1320" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="714" y="1336.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-43</text>
+<text x="469" y="1365.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SDA  (MOSI)</text>
+<text x="605" y="1365.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="772" y="1348" width="64" height="24" rx="4" fill="#2563eb"/>
+<text x="804" y="1364.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PB15</text>
+<rect x="662" y="1348" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="714" y="1364.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-41</text>
+<text x="469" y="1393.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SA0  (MISO)</text>
+<text x="605" y="1393.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="772" y="1376" width="64" height="24" rx="4" fill="#2563eb"/>
+<text x="804" y="1392.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PB14</text>
+<rect x="662" y="1376" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="714" y="1392.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-42</text>
+<text x="469" y="1421.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">CS</text>
+<text x="605" y="1421.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="772" y="1404" width="64" height="24" rx="4" fill="#2563eb"/>
+<text x="804" y="1420.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PB12</text>
+<rect x="662" y="1404" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="714" y="1420.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-44</text>
+<rect x="870" y="1190" width="395" height="264" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<rect x="870" y="1190" width="395" height="40" rx="10" fill="#0d9488"/>
+<rect x="870" y="1220" width="395" height="10" rx="0" fill="#0d9488"/>
+<text x="884" y="1215.95" font-size="17" font-weight="800" fill="#ffffff" text-anchor="start">IMU3 · BMI160</text>
+<rect x="1153" y="1198" width="100" height="24" rx="12" fill="#ffffff"/>
+<text x="1203" y="1214.38" font-size="12.5" font-weight="700" fill="#15803d" text-anchor="middle">✓ connected</text>
+<text x="884" y="1250.55" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start">SPI4 · turned 180° (CUST_ROT2)</text>
+<text x="884" y="1281.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">VCC</text>
+<text x="1020" y="1281.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1264" width="64" height="24" rx="4" fill="#dc2626"/>
+<text x="1219" y="1280.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">3V3</text>
+<rect x="1077" y="1264" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1280.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-2, P2-41</text>
+<text x="884" y="1309.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">GND</text>
+<text x="1020" y="1309.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1292" width="64" height="24" rx="4" fill="#111827"/>
+<text x="1219" y="1308.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="1077" y="1292" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1308.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">any GND</text>
+<text x="884" y="1337.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SCL  (SCK)</text>
+<text x="1020" y="1337.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1320" width="64" height="24" rx="4" fill="#0d9488"/>
+<text x="1219" y="1336.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PE12</text>
+<rect x="1077" y="1320" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1336.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-35</text>
+<text x="884" y="1365.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SDA  (MOSI)</text>
+<text x="1020" y="1365.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1348" width="64" height="24" rx="4" fill="#0d9488"/>
+<text x="1219" y="1364.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PE14</text>
+<rect x="1077" y="1348" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1364.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-37</text>
+<text x="884" y="1393.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SA0  (MISO)</text>
+<text x="1020" y="1393.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1376" width="64" height="24" rx="4" fill="#0d9488"/>
+<text x="1219" y="1392.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PE13</text>
+<rect x="1077" y="1376" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1392.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-36</text>
+<text x="884" y="1421.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">CS</text>
+<text x="1020" y="1421.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1404" width="64" height="24" rx="4" fill="#0d9488"/>
+<text x="1219" y="1420.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PE15</text>
+<rect x="1077" y="1404" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1420.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-38</text>
+<rect x="1285" y="1190" width="395" height="264" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<rect x="1285" y="1190" width="395" height="40" rx="10" fill="#16a34a"/>
+<rect x="1285" y="1220" width="395" height="10" rx="0" fill="#16a34a"/>
+<text x="1299" y="1215.95" font-size="17" font-weight="800" fill="#ffffff" text-anchor="start">ELRS receiver</text>
+<rect x="1568" y="1198" width="100" height="24" rx="12" fill="#ffffff"/>
+<text x="1618" y="1214.38" font-size="12.5" font-weight="700" fill="#15803d" text-anchor="middle">✓ connected</text>
+<text x="1299" y="1250.55" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start">UART6 = SERIAL4 · CRSF at 420k baud</text>
+<text x="1299" y="1281.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">TX</text>
+<text x="1435" y="1281.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1602" y="1264" width="64" height="24" rx="4" fill="#16a34a"/>
+<text x="1634" y="1280.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PC7</text>
+<rect x="1492" y="1264" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1544" y="1280.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-31</text>
+<text x="1299" y="1309.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">RX</text>
+<text x="1435" y="1309.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1602" y="1292" width="64" height="24" rx="4" fill="#16a34a"/>
+<text x="1634" y="1308.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PC6</text>
+<rect x="1492" y="1292" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1544" y="1308.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-32</text>
+<text x="1299" y="1337.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">5V</text>
+<text x="1435" y="1337.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1602" y="1320" width="64" height="24" rx="4" fill="#dc2626"/>
+<text x="1634" y="1336.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">5V</text>
+<rect x="1492" y="1320" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1544" y="1336.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-2, P2-42</text>
+<text x="1299" y="1365.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">GND</text>
+<text x="1435" y="1365.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1602" y="1348" width="64" height="24" rx="4" fill="#111827"/>
+<text x="1634" y="1364.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="1492" y="1348" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1544" y="1364.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">any GND</text>
+<rect x="40" y="1474" width="395" height="264" rx="10" fill="#ffffff" stroke="#ca8a04" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="40" y="1474" width="395" height="40" rx="10" fill="#ca8a04"/>
+<rect x="40" y="1504" width="395" height="10" rx="0" fill="#ca8a04"/>
+<text x="54" y="1499.95" font-size="17" font-weight="800" fill="#111827" text-anchor="start">GPS + compass</text>
+<rect x="323" y="1482" width="100" height="24" rx="12" fill="#ffffff"/>
+<text x="373" y="1498.38" font-size="12.5" font-weight="700" fill="#4b5563" text-anchor="middle">port ready</text>
+<text x="54" y="1534.55" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start">GPS on UART2 = SERIAL3 · compass on I2C1</text>
+<text x="54" y="1565.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">TX</text>
+<text x="190" y="1565.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1548" width="64" height="24" rx="4" fill="#ca8a04"/>
+<text x="389" y="1564.72" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">PD6</text>
+<rect x="247" y="1548" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1564.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-13</text>
+<text x="54" y="1593.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">RX</text>
+<text x="190" y="1593.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1576" width="64" height="24" rx="4" fill="#ca8a04"/>
+<text x="389" y="1592.72" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">PD5</text>
+<rect x="247" y="1576" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1592.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-14</text>
+<text x="54" y="1621.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SDA</text>
+<text x="190" y="1621.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1604" width="64" height="24" rx="4" fill="#ea580c"/>
+<text x="389" y="1620.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PB9</text>
+<rect x="247" y="1604" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1620.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-5</text>
+<text x="54" y="1649.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SCL</text>
+<text x="190" y="1649.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1632" width="64" height="24" rx="4" fill="#ea580c"/>
+<text x="389" y="1648.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PB8</text>
+<rect x="247" y="1632" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1648.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-6</text>
+<text x="54" y="1677.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">5V</text>
+<text x="190" y="1677.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1660" width="64" height="24" rx="4" fill="#dc2626"/>
+<text x="389" y="1676.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">5V</text>
+<rect x="247" y="1660" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1676.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-2, P2-42</text>
+<text x="54" y="1705.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">GND</text>
+<text x="190" y="1705.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1688" width="64" height="24" rx="4" fill="#111827"/>
+<text x="389" y="1704.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="247" y="1688" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1704.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">any GND</text>
+<rect x="455" y="1474" width="395" height="264" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="455" y="1474" width="395" height="40" rx="10" fill="#ea580c"/>
+<rect x="455" y="1504" width="395" height="10" rx="0" fill="#ea580c"/>
+<text x="469" y="1499.95" font-size="17" font-weight="800" fill="#ffffff" text-anchor="start">Barometer</text>
+<rect x="738" y="1482" width="100" height="24" rx="12" fill="#ffffff"/>
+<text x="788" y="1498.38" font-size="12.5" font-weight="700" fill="#4b5563" text-anchor="middle">port ready</text>
+<text x="469" y="1534.55" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start">I2C1 · BMP280, DPS310 or MS5611</text>
+<text x="469" y="1565.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SDA</text>
+<text x="605" y="1565.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="772" y="1548" width="64" height="24" rx="4" fill="#ea580c"/>
+<text x="804" y="1564.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PB9</text>
+<rect x="662" y="1548" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="714" y="1564.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-5</text>
+<text x="469" y="1593.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">SCL</text>
+<text x="605" y="1593.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="772" y="1576" width="64" height="24" rx="4" fill="#ea580c"/>
+<text x="804" y="1592.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PB8</text>
+<rect x="662" y="1576" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="714" y="1592.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-6</text>
+<text x="469" y="1621.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">VCC</text>
+<text x="605" y="1621.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="772" y="1604" width="64" height="24" rx="4" fill="#dc2626"/>
+<text x="804" y="1620.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">3V3</text>
+<rect x="662" y="1604" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="714" y="1620.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-2, P2-41</text>
+<text x="469" y="1649.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">GND</text>
+<text x="605" y="1649.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="772" y="1632" width="64" height="24" rx="4" fill="#111827"/>
+<text x="804" y="1648.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="662" y="1632" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="714" y="1648.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">any GND</text>
+<rect x="870" y="1474" width="395" height="264" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="870" y="1474" width="395" height="40" rx="10" fill="#0891b2"/>
+<rect x="870" y="1504" width="395" height="10" rx="0" fill="#0891b2"/>
+<text x="884" y="1499.95" font-size="17" font-weight="800" fill="#ffffff" text-anchor="start">Telemetry radios</text>
+<rect x="1153" y="1482" width="100" height="24" rx="12" fill="#ffffff"/>
+<text x="1203" y="1498.38" font-size="12.5" font-weight="700" fill="#4b5563" text-anchor="middle">port ready</text>
+<text x="884" y="1534.55" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start">MAVLink · UART1 = SERIAL1, UART3 = SERIAL2</text>
+<text x="884" y="1565.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Radio 1 TX</text>
+<text x="1020" y="1565.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1548" width="64" height="24" rx="4" fill="#0891b2"/>
+<text x="1219" y="1564.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PA10</text>
+<rect x="1077" y="1548" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1564.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-26</text>
+<text x="884" y="1593.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Radio 1 RX</text>
+<text x="1020" y="1593.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1576" width="64" height="24" rx="4" fill="#0891b2"/>
+<text x="1219" y="1592.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PA9</text>
+<rect x="1077" y="1576" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1592.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-27</text>
+<text x="884" y="1621.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Radio 2 TX</text>
+<text x="1020" y="1621.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1604" width="64" height="24" rx="4" fill="#0891b2"/>
+<text x="1219" y="1620.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PD9</text>
+<rect x="1077" y="1604" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1620.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-39</text>
+<text x="884" y="1649.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Radio 2 RX</text>
+<text x="1020" y="1649.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1632" width="64" height="24" rx="4" fill="#0891b2"/>
+<text x="1219" y="1648.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PD8</text>
+<rect x="1077" y="1632" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1648.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-40</text>
+<text x="884" y="1677.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">5V</text>
+<text x="1020" y="1677.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1660" width="64" height="24" rx="4" fill="#dc2626"/>
+<text x="1219" y="1676.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">5V</text>
+<rect x="1077" y="1660" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1676.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-2, P2-42</text>
+<text x="884" y="1705.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">GND</text>
+<text x="1020" y="1705.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1187" y="1688" width="64" height="24" rx="4" fill="#111827"/>
+<text x="1219" y="1704.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="1077" y="1688" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1129" y="1704.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">any GND</text>
+<rect x="1285" y="1474" width="395" height="264" rx="10" fill="#ffffff" stroke="#78350f" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="1285" y="1474" width="395" height="40" rx="10" fill="#78350f"/>
+<rect x="1285" y="1504" width="395" height="10" rx="0" fill="#78350f"/>
+<text x="1299" y="1499.95" font-size="17" font-weight="800" fill="#ffffff" text-anchor="start">Power module (analog)</text>
+<rect x="1568" y="1482" width="100" height="24" rx="12" fill="#ffffff"/>
+<text x="1618" y="1498.38" font-size="12.5" font-weight="700" fill="#4b5563" text-anchor="middle">port ready</text>
+<text x="1299" y="1534.55" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start">BATT_MONITOR=4 · pins take 3.3 V at most</text>
+<text x="1299" y="1565.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Voltage</text>
+<text x="1435" y="1565.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1602" y="1548" width="64" height="24" rx="4" fill="#78350f"/>
+<text x="1634" y="1564.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PC0</text>
+<rect x="1492" y="1548" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1544" y="1564.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-11</text>
+<text x="1299" y="1593.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Current</text>
+<text x="1435" y="1593.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1602" y="1576" width="64" height="24" rx="4" fill="#78350f"/>
+<text x="1634" y="1592.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PC1</text>
+<rect x="1492" y="1576" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1544" y="1592.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-12</text>
+<text x="1299" y="1621.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">5V (BEC out)</text>
+<text x="1435" y="1621.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1602" y="1604" width="64" height="24" rx="4" fill="#dc2626"/>
+<text x="1634" y="1620.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">5V</text>
+<rect x="1492" y="1604" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1544" y="1620.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P1-2, P2-42</text>
+<text x="1299" y="1649.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">GND</text>
+<text x="1435" y="1649.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="1602" y="1632" width="64" height="24" rx="4" fill="#111827"/>
+<text x="1634" y="1648.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="1492" y="1632" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="1544" y="1648.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">any GND</text>
+<rect x="40" y="1758" width="395" height="292" rx="10" fill="#ffffff" stroke="#c026d3" stroke-width="2" stroke-dasharray="8 5"/>
+<rect x="40" y="1758" width="395" height="40" rx="10" fill="#c026d3"/>
+<rect x="40" y="1788" width="395" height="10" rx="0" fill="#c026d3"/>
+<text x="54" y="1783.95" font-size="17" font-weight="800" fill="#ffffff" text-anchor="start">ESCs / motors</text>
+<rect x="323" y="1766" width="100" height="24" rx="12" fill="#ffffff"/>
+<text x="373" y="1782.38" font-size="12.5" font-weight="700" fill="#4b5563" text-anchor="middle">port ready</text>
+<text x="54" y="1818.55" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start">PWM outputs · a quad uses motors 1 to 4</text>
+<text x="54" y="1849.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Motor 1</text>
+<text x="190" y="1849.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1832" width="64" height="24" rx="4" fill="#c026d3"/>
+<text x="389" y="1848.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PB0</text>
+<rect x="247" y="1832" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1848.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-27</text>
+<text x="54" y="1877.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Motor 2</text>
+<text x="190" y="1877.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1860" width="64" height="24" rx="4" fill="#c026d3"/>
+<text x="389" y="1876.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PB1</text>
+<rect x="247" y="1860" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1876.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-28</text>
+<text x="54" y="1905.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Motor 3</text>
+<text x="190" y="1905.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1888" width="64" height="24" rx="4" fill="#c026d3"/>
+<text x="389" y="1904.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PA0</text>
+<rect x="247" y="1888" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1904.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-17</text>
+<text x="54" y="1933.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Motor 4</text>
+<text x="190" y="1933.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1916" width="64" height="24" rx="4" fill="#c026d3"/>
+<text x="389" y="1932.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PA1</text>
+<rect x="247" y="1916" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1932.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-18</text>
+<text x="54" y="1961.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Motor 5</text>
+<text x="190" y="1961.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1944" width="64" height="24" rx="4" fill="#c026d3"/>
+<text x="389" y="1960.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PA2</text>
+<rect x="247" y="1944" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1960.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-19</text>
+<text x="54" y="1989.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">Motor 6</text>
+<text x="190" y="1989.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="1972" width="64" height="24" rx="4" fill="#c026d3"/>
+<text x="389" y="1988.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">PA3</text>
+<rect x="247" y="1972" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="1988.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">P2-20</text>
+<text x="54" y="2017.08" font-size="14.5" font-weight="600" fill="#111827" text-anchor="start">GND</text>
+<text x="190" y="2017.25" font-size="15" font-weight="700" fill="#9ca3af" text-anchor="start">→</text>
+<rect x="357" y="2000" width="64" height="24" rx="4" fill="#111827"/>
+<text x="389" y="2016.72" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+<rect x="247" y="2000" width="104" height="24" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+<text x="299" y="2016.38" font-size="12.5" font-weight="600" fill="#374151" text-anchor="middle">any GND</text>
+<rect x="455" y="1758" width="1225" height="292" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="473" y="1787.95" font-size="17" font-weight="800" fill="#111827" text-anchor="start">Notes</text>
+<text x="473" y="1819.08" font-size="14.5" font-weight="500" fill="#1f2937" text-anchor="start">•  Each card reads module pin → board pin. TX and RX always cross over.</text>
+<text x="473" y="1846.08" font-size="14.5" font-weight="500" fill="#1f2937" text-anchor="start">•  All signals are 3.3 V. The battery sense pins (PC0, PC1) must never see more than 3.3 V.</text>
+<text x="473" y="1873.08" font-size="14.5" font-weight="500" fill="#1f2937" text-anchor="start">•  Each IMU has its own SPI bus, so one bad wire can only take out one IMU. Keep the wires short.</text>
+<text x="473" y="1900.08" font-size="14.5" font-weight="500" fill="#1f2937" text-anchor="start">•  Baro and compass share I2C1 (PB8, PB9), which already has 4.7 kΩ pull-ups on the board.</text>
+<text x="473" y="1927.08" font-size="14.5" font-weight="500" fill="#1f2937" text-anchor="start">•  PE12 to PE14 are shared with the optional LCD connector, so don&#x27;t fit the LCD.</text>
+<text x="473" y="1954.08" font-size="14.5" font-weight="500" fill="#1f2937" text-anchor="start">•  Set FRAME_CLASS before arming; motor numbers follow ArduPilot&#x27;s motor order.</text>
+<text x="473" y="1981.08" font-size="14.5" font-weight="500" fill="#1f2937" text-anchor="start">•  Match pins by the names printed on the board. Numbering follows WeAct&#x27;s schematic.</text>
+</svg>

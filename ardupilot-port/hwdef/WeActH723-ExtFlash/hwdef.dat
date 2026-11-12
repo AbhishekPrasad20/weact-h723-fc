@@ -1,0 +1,33 @@
+# hw definition file for processing by chibios_hwdef.py
+# WeAct MiniSTM32H723 using the on-board 8MB OSPI flash (Puya PY25Q64HA) for
+# extra code space. Internal flash stays primary for flight critical
+# code, the linker moves GCS/MAVLink, ROMFS and calibration code to
+# external flash
+
+include ../WeActH723/hwdef.dat
+
+# needs the external flash bootloader, so use a different board ID
+APJ_BOARD_ID 7231
+
+# on-board PY25Q64HA (W25Q64 compatible) on OCTOSPI1 port 1, quad lines only
+PD11 OCTOSPIM_P1_IO0 OCTOSPI1
+PD12 OCTOSPIM_P1_IO1 OCTOSPI1
+PE2  OCTOSPIM_P1_IO2 OCTOSPI1
+PD13 OCTOSPIM_P1_IO3 OCTOSPI1
+PB6  OCTOSPIM_P1_NCS OCTOSPI1
+PB2  OCTOSPIM_P1_CLK OCTOSPI1
+
+EXT_FLASH_SIZE_MB 8
+INT_FLASH_PRIMARY 1
+
+# keep the 1MB feature set for now, so internal flash use can be
+# compared with WeActH723
+define HAL_PROGRAM_SIZE_LIMIT_KB 1024
+
+# allow rebooting into the ST DFU bootloader from software, as BOOT0
+# is awkward to reach
+ENABLE_DFU_BOOT 1
+
+# ROMFS lives in external flash here, so embedding the bootloader costs
+# no internal flash. Allows updating the bootloader from the firmware
+undef AP_BOOTLOADER_FLASHING_ENABLED

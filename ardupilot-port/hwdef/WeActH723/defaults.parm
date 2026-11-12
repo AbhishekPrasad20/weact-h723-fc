@@ -1,0 +1,16 @@
+# IMU2 and IMU3 use custom rotations: the 90 and 180 degree turns they are
+# mounted at, plus the small tilt and twist each module was soldered at,
+# measured against IMU1. The twist comes from logs of the board turned
+# every which way (gfg/fusion/calibrate.py, two runs agreeing to 0.12
+# degrees); the tilt is then set so each accel sees gravity exactly where
+# IMU1's does, since each chip's accel sits a few tenths of a degree off its
+# own gyro and level matters most. They are built in rather than only kept
+# on the SD card with the other parameters, so a new card can't leave IMU2
+# and IMU3 pointing the wrong way
+CUST_ROT_ENABLE 1
+CUST_ROT1_ROLL -178.638
+CUST_ROT1_PITCH -0.931
+CUST_ROT1_YAW 90.042
+CUST_ROT2_ROLL -179.862
+CUST_ROT2_PITCH -3.246
+CUST_ROT2_YAW 179.524

@@ -1,0 +1,5 @@
+# keep the patch byte for byte so git apply works on any machine
+*.patch -text
+*.bin binary
+# bash (Cygwin too) chokes on CRLF
+*.sh text eol=lf
