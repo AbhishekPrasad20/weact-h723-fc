@@ -1,0 +1,141 @@
+** Drc report for carrier.kicad_pcb **
+** Created on 2026-11-24T13:54:12 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 41 DRC violations **
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(146.5000 mm, 136.5000 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(53.5000 mm, 43.5000 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(65.6200 mm, 70.6000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(124.2200 mm, 70.6000 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(106.5000 mm, 85.0000 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(53.5000 mm, 136.5000 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(96.5000 mm, 107.5000 mm): Footprint Q1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(106.5000 mm, 95.5000 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(129.3000 mm, 55.2000 mm): Footprint M2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(53.0000 mm, 110.0000 mm): Footprint J7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(106.5000 mm, 100.5000 mm): Footprint JP1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(65.5000 mm, 110.0000 mm): Footprint J8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(123.0000 mm, 75.5000 mm): Footprint J11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(123.0000 mm, 94.5000 mm): Footprint J14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(70.0000 mm, 97.6000 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(135.5000 mm, 85.0000 mm): Footprint J13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(90.5000 mm, 106.0000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(123.0000 mm, 85.0000 mm): Footprint J12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(90.5000 mm, 109.5000 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(69.8000 mm, 89.0000 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(135.5000 mm, 104.0000 mm): Footprint J17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(61.0000 mm, 99.5000 mm): Footprint J6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(94.9200 mm, 70.6000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(136.5000 mm, 113.5000 mm): Footprint J10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(146.5000 mm, 43.5000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(53.0000 mm, 74.0000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(91.5000 mm, 114.0000 mm): Footprint D2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(135.5000 mm, 94.5000 mm): Footprint J15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(123.0000 mm, 104.0000 mm): Footprint J16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(53.0000 mm, 99.5000 mm): Footprint J5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(92.0000 mm, 85.0000 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(90.5000 mm, 93.5000 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(79.6800 mm, 73.1200 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(123.0000 mm, 113.5000 mm): Footprint J9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(53.0000 mm, 89.0000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(106.5000 mm, 88.5000 mm): Footprint R6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(100.0000 mm, 55.2000 mm): Footprint M3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(90.5000 mm, 90.0000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(106.5000 mm, 92.0000 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(70.0000 mm, 101.6000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Carrier'
+    Local override; warning
+    @(70.7000 mm, 55.2000 mm): Footprint M1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

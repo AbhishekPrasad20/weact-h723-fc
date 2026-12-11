@@ -1,0 +1,351 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\dg}{\ensuremath{^\circ}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{A Triple-IMU Flight Controller on the WeAct MiniSTM32H723:\\
+ArduPilot Port, IMU Characterisation and Sensor Fusion}
+\author{Abhishek Prasad}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report describes a low-cost flight controller built from a WeAct
+MiniSTM32H723 development board and three BMI160 inertial measurement units
+(IMUs), intended for a long-range autonomous multirotor. ArduPilot Copter was
+ported to the board, including support for its 8\,MB external OSPI flash,
+which needed changes to ArduPilot's flash driver, clock configuration and
+linker scripts. The three IMUs were characterised from full-rate recordings:
+each matches its datasheet noise density, and averaging the three lowers the
+noise by a factor of 1.72, close to the ideal $\sqrt{3}$. The small mounting
+errors of the hand-soldered modules (1.7\dg{} and 3.1\dg) were measured from
+motion data and built into the firmware, after which the IMUs agree within
+2--3\,mG at rest and 0.3--0.6\,\% in motion. Complementary, Mahony and
+error-state Kalman attitude filters were written and compared against
+ArduPilot's EKF on the same data.
+\end{abstract}
+
+\section{Introduction}
+
+Commercial flight controllers are convenient but closed: the sensors, their
+mounting and the firmware are fixed by the vendor. The aim of this project is
+a flight controller whose hardware and firmware are fully under the builder's
+control, as a base for custom code on a long-range autonomous copter. It uses
+a general-purpose STM32H7 development board, three separate IMUs for
+redundancy, and ArduPilot as the flight stack.
+
+The source code, the ArduPilot port and all analysis tools are available at
+\url{https://github.com/AbhishekPrasad20/weact-h723-fc}.
+
+\section{Hardware}
+
+\begin{table}[h]
+\centering
+\caption{Main components.}
+\label{tab:hw}
+\begin{tabular}{@{}lp{11.6cm}@{}}
+\toprule
+Component & Details \\
+\midrule
+Microcontroller & STM32H723VGT6, Cortex-M7 (rated 550\,MHz, run at 400\,MHz), 1\,MB flash \\
+External flash & Puya PY25Q64HA, 8\,MB, quad SPI on OCTOSPI1 \\
+Clock & 25\,MHz crystal \\
+Storage & microSD slot on SDMMC1: parameters and logs \\
+IMUs & 3 $\times$ Bosch BMI160 breakouts, $\pm$2000\dg/s, $\pm$16\,g, about 1.6\,kHz \\
+RC receiver & ExpressLRS, CRSF protocol at 420\,kbaud on UART6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each IMU has its own SPI bus (SPI1, SPI2 and SPI4, clocked at 1--4\,MHz), so
+a broken wire or a stuck device can only take out one IMU. The modules are
+mounted flat but turned to headings of 0\dg, 90\dg{} and 180\dg, so their
+axis errors do not line up. ArduPilot runs one EKF lane on each IMU.
+
+Ports for a GPS, compass, barometer (all on I2C1), two telemetry radios, an
+analog power module and six motor outputs are defined in the firmware but not
+fitted yet. Figure~\ref{fig:pinout} shows every header pin and its use.
+
+\begin{figure}[p]
+\centering
+\includgraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{figures/pinout.png}
+\caption{Pinout of the flight controller, generated from the firmware's
+hardware definition. Cards show how each module is wired.}
+\label{fig:pinout}
+\end{figure}
+
+\section{Firmware port}
+
+ArduPilot describes a board with a hardware definition file (\code{hwdef}).
+Two variants were written: \code{WeActH723} (board ID 7230) uses only the
+internal flash, and \code{WeActH723-ExtFlash} (board ID 7231), the one in
+use, also runs code from the external flash. In the ExtFlash variant,
+flight-critical code stays in internal flash, while MAVLink, on-screen
+display, temperature and accelerometer calibration code and the ROM file
+system are linked into external flash.
+
+The board has no small flash sectors for parameter storage (the H723's
+128\,KB sectors would cost 256\,KB), so parameters are stored on the microSD
+card. A side effect is that a new card starts from defaults, so values that
+must survive a card swap, such as the IMU rotations, are built into the
+firmware in a \code{defaults.parm} file.
+
+Changes to ArduPilot's own files were needed:
+\begin{itemize}
+\item a clock tree for H7 boards with a 25\,MHz crystal, which cannot be
+  divided down to the 2\,MHz PLL reference the existing configurations use;
+\item support for the Puya PY25Q64HA flash, whose SFDP parameter table is
+  revision 1.0 and lacks the page size, timing and quad-enable fields, so
+  W25Q-compatible defaults are used;
+\item a fix to the bootloader's timeout check while erasing external flash;
+\item linker script fixes so the mixed internal/external flash layout links
+  on Windows;
+\item disabling MCU monitoring on the H723, whose ADC3 type ChibiOS does not
+  support;
+\item a reset handler that runs \code{\_\_entry\_hook} straight out of reset,
+  needed for rebooting into the ST DFU bootloader from software.
+\end{itemize}
+
+\section{IMU characterisation}
+
+\subsection{Recording at full rate}
+
+MAVLink over USB delivered at most about 220 sets of IMU data per second,
+so full-rate data was logged to the microSD card instead: every raw gyro
+sample of all three IMUs (about 1550--1600\,Hz each), plus accelerometer
+data. The card's write speed turned out to be the limit
+(Table~\ref{tab:sd}). The fix was a lean log of about 222\,kB/s (raw gyro,
+25\,Hz accelerometer) with a 120\,KB log buffer to ride out the card's
+stalls. Short gaps that remained were filled with the rotation the EKF
+measured over them.
+
+\begin{table}[h]
+\centering
+\caption{microSD card write speed against the logging load.}
+\label{tab:sd}
+\begin{tabular}{@{}lr@{}}
+\toprule
+& kB/s \\
+\midrule
+Old SanDisk HC card, sustained & 200--250 \\
+New card, 10\,s bursts & 437 \\
+New card, sustained (0.6--0.9\,s stalls every 4\,MiB) & about 250 \\
+\midrule
+Full raw log, gyro and accelerometer & about 355 \\
+Lean log, raw gyro and 25\,Hz accelerometer & about 222 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Noise}
+
+With three IMUs on the same board, the three-cornered hat method separates
+each sensor's own noise from motion all three see. Table~\ref{tab:noise}
+compares the result with the datasheet. Averaging the three IMUs lowers the
+noise by a factor of 1.72, close to the $\sqrt{3} \approx 1.73$ expected for
+independent noise.
+
+\begin{table}[h]
+\centering
+\caption{Noise density, board left still on the floor.}
+\label{tab:noise}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& Gyro (\dg/s/$\sqrt{\text{Hz}}$) & Accelerometer ($\mu$g/$\sqrt{\text{Hz}}$) \\
+\midrule
+BMI160 datasheet & 0.007 & 180 \\
+Each IMU, measured & 0.007--0.010 & 150--240 \\
+Average of three, measured & 0.0042--0.005 & 100--134 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:allan} shows the Allan deviation of a two-minute still
+recording. The angle random walk is about 0.4\dg/$\sqrt{\text{h}}$ per IMU
+and 0.25\dg/$\sqrt{\text{h}}$ for the average. The curves are still falling
+at the longest averaging time the recording supports (30\,s), where they
+reach 7--10\dg/h per IMU and about 3\dg/h for the average, so these are
+upper bounds on the bias instability.
+
+\begin{figure}[h]
+\centering
+\includgraphics[width=0.72\textwidth]{figures/allan.png}
+\caption{Gyro Allan deviation of each IMU and of their average.}
+\label{fig:allan}
+\end{figure}
+
+\subsection{Alignment calibration}
+
+The hand-soldered modules sit 1.7\dg{} and 3.1\dg{} off IMU1. Tilt can be
+measured with the board still, but a twist about the vertical cannot, so the
+alignment was measured from a recording of the board being turned in every
+direction. The rotation $R$ that best maps IMU2's (or IMU3's) gyro vectors
+onto IMU1's,
+\begin{equation}
+R = \arg\min_{R \in SO(3)} \sum_k \left\lVert \boldsymbol{\omega}_{1,k} - R\,\boldsymbol{\omega}_{i,k} \right\rVert^2 ,
+\end{equation}
+was found with the Kabsch (SVD) solution to Wahba's problem. Two separate
+recordings agreed to 0.12\dg. A full $3 \times 3$ least-squares fit, split by
+polar decomposition into rotation and stretch, showed gyro scale differences
+of up to 1.1\,\% between IMUs. ArduPilot cannot correct those.
+
+Inside each chip the accelerometer sits a few tenths of a dgree off its own
+gyro (0.67\dg{} on IMU2). Since level matters most, the final rotations keep
+the gyro-derived twist but set the tilt so each accelerometer sees gravity
+where IMU1's does. They are applied as ArduPilot custom rotations
+(Table~\ref{tab:rot}).
+
+\begin{table}[h]
+\centering
+\caption{Custom rotations (ArduPilot \code{CUST\_ROT}, dgrees).}
+\label{tab:rot}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+& Roll & Pitch & Yaw & Nominal mounting \\
+\midrule
+IMU2 & $-178.638$ & $-0.931$ & $90.042$ & roll 180\dg, yaw 90\dg \\
+IMU3 & $-179.862$ & $-3.246$ & $179.524$ & pitch 180\dg \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Verification}
+
+After the new firmware was flashed and the six-position accelerometer
+calibration redone, the IMUs were checked against each other
+(Table~\ref{tab:verify}). Spinning the board about its vertical axis gave the
+same 0.6\,\% agreement on Z as on the other axes, confirming the twist
+correction.
+
+\begin{table}[h]
+\centering
+\caption{IMU agreement before and after the alignment correction.}
+\label{tab:verify}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& Before & After \\
+\midrule
+IMU2 / IMU3 accelerometer vs IMU1, at rest & 27 / 52\,mG & 2--3\,mG \\
+Gyro difference vs IMU1 in motion (rms / span) & 1--2\,\% & 0.3--0.6\,\% \\
+Attitude at rest (roll, pitch) & --- & $+0.07$\dg, $+0.18$\dg \\
+EKF yaw drift at rest & --- & $-0.01$\dg{} in 15\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sensor fusion}
+
+Three attitude filters were written in Python and run on the recorded data,
+both on each IMU and on the average of all three. Body axes are
+forward--right--down, and attitudes are body-to-NED rotations. ArduPilot's
+EKF, which runs on the board at 400\,Hz, serves as the reference.
+
+\paragraph{Complementary filter.} Gyro rates are integrated as Euler angle
+rates, and roll and pitch are pulled towards the accelerometer's tilt
+estimate $\phi_a, \theta_a$:
+\begin{equation}
+\phi \leftarrow \phi + \alpha\,(\phi_a - \phi), \qquad
+\alpha = \frac{\Delta t}{\tau + \Delta t}, \quad \tau = 2\,\text{s}.
+\end{equation}
+Euler rates divide by $\cos\theta$, so past vertical pitch the attitude is
+folded back to the equivalent with $|\theta| \le 90\dg$.
+
+\paragraph{Mahony filter.} The cross product of the measured and predicted
+gravity directions gives a correction applied to the gyro, with an integral
+term that estimates gyro bias:
+\begin{equation}
+\mathbf{e} = \mathbf{u}_a \times \hat{\mathbf{u}}, \qquad
+\boldsymbol{\omega}' = \boldsymbol{\omega} - \hat{\mathbf{b}} + k_p \mathbf{e}, \qquad
+\dot{\hat{\mathbf{b}}} = -k_i \mathbf{e},
+\end{equation}
+with $k_p = 0.5$ and $k_i = 0.02$. During fast motion it learned false
+biases, because the board's own acceleration looks like a tilt error.
+
+\paragraph{Error-state Kalman filter.} The same family as ArduPilot's EKF,
+reduced to attitude and gyro bias. A quaternion holds the best estimate, and
+a $6 \times 6$ covariance tracks the attitude error $\delta\boldsymbol{\theta}$
+and bias error $\delta\mathbf{b}$. Each gyro sample propagates the state with
+\begin{equation}
+F = \begin{bmatrix} R(\boldsymbol{\omega}\Delta t)^{\mathsf T} & -I\,\Delta t \\ 0 & I \end{bmatrix},
+\end{equation}
+using the exact rotation of the step. The accelerometer's gravity direction
+is the measurement. Its noise grows with how far the measured specific force
+is from 1\,g, and is scaled by $0.01/\Delta t$ so the tuning does not depend
+on sample rate. Because an accelerometer cannot observe rotation about
+gravity, the correction is projected onto tilt only:
+\begin{equation}
+\delta\boldsymbol{\theta} \leftarrow \delta\boldsymbol{\theta} - (\delta\boldsymbol{\theta}\cdot\hat{\mathbf{h}})\,\hat{\mathbf{h}},
+\end{equation}
+where $\hat{\mathbf{h}}$ is the predicted gravity direction in the body frame.
+Without this projection yaw drifted by 86\dg{} in one recording; with it,
+yaw follows the gyro alone. The filter uses a gyro noise of
+0.002\,rad/s/$\sqrt{\text{Hz}}$, a bias random walk of
+$10^{-6}$\,rad/s$^2$/$\sqrt{\text{Hz}}$ and a small initial bias uncertainty
+(0.0005\,rad/s), since ArduPilot zeroes the gyros at boot.
+
+\subsection{Results}
+
+Figure~\ref{fig:filters} shows all three filters on the average of the IMUs
+during a minute of vigorous hand motion, including rolls past 180\dg{} and
+pitch near $\pm 90\dg$. All three follow the EKF closely. The Kalman filter
+gives the smoothest tilt error. The complementary filter shows a transient of
+up to 32\dg{} at $t \approx 37$\,s, which decays over a few seconds with its
+2\,s time constant. Applying the alignment calibration lowered the Kalman
+filter's tilt error on the averaged IMUs from 2.89\dg{} to 1.73\dg{} on a
+recording not used for the calibration.
+
+\begin{figure}[h]
+\centering
+\includgraphics[width=\textwidth]{figures/filters-max3.png}
+\caption{Roll, pitch and tilt error against ArduPilot's EKF for the three
+filters, run on the average of the three IMUs. The board is still for the
+first 10\,s.}
+\label{fig:filters}
+\end{figure}
+
+\section{Observations}
+
+\begin{itemize}
+\item \textbf{False gyro bias without a compass.} After rough handling,
+  ArduPilot's EKF once learned a $-6$\dg/s bias on the Z gyro of all three
+  lanes and the yaw estimate spun. A reboot cleared it. With no compass,
+  nothing observes yaw, so a wrong yaw bias goes uncorrected.
+\item \textbf{Storage on the microSD card.} The card's sustained write speed,
+  not the processor, limited logging, and a card swap resets all parameters.
+\item \textbf{Hand-soldered sensors.} Mounting errors of a few dgrees are
+  easily measured and corrected, but differences in gyro scale of about 1\,\%
+  remain, since ArduPilot applies one rotation per IMU and no scale
+  correction.
+\end{itemize}
+
+\section{Conclusion and future work}
+
+A development board with three low-cost IMUs runs ArduPilot Copter with
+triple-IMU redundancy, and its sensors perform to their datasheet. Measuring
+the IMU alignment from motion data and building it into the firmware brought
+the three IMUs into agreement within a few milli-g. Before flight, the
+following remain:
+\begin{itemize}
+\item fit a barometer, and a GPS with a compass, for altitude and heading;
+\item soft-mount the board, check vibration in flight and set the harmonic
+  notch filter;
+\item redo the level calibration on the airframe and set the frame type;
+\item move parameters from the microSD card into internal flash;
+\item replace one BMI160, which is discontinued, with an ICM-42688-P;
+\item average the three IMUs and correct gyro scale in the firmware itself.
+\end{itemize}
+
+\end{document}

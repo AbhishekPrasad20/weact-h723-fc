@@ -1,9 +1,14 @@
-# WeAct H723 flight controller
+# WeAct H723 and H743 flight controllers
 
 ArduPilot Copter running on a WeAct MiniSTM32H723 core board (STM32H723VGT6,
 550 MHz). Three BMI160 IMUs on their own SPI buses and an ELRS receiver turn
 it into a flight controller. Part of the firmware runs from the board's
 8 MB OSPI flash.
+
+The WeAct STM32H743VIT6 variant (`WeActH743`, board ID 7430) supports up to
+three LSM6DSOs and stores parameters in internal flash. The first bench build
+used one LSM6DSO, as described in [`h743/README.md`](h743/README.md). The
+[KiCad carrier board](pcb/) provides wiring for all three sensors.
 
 ![Pinout](docs/weact-h723-pinout.png)
 

@@ -56,8 +56,9 @@ def load_log(path):
 
     accel_msg = 'ACC' if 'ACC' in log else 'IMU'
     grid, _ = series('GYR', 0, ['GyrX'])
+    imus = len(np.unique(log['GYR']['I']))
     gyros, accels = [], []
-    for n in range(3):
+    for n in range(imus):
         for msg, cols, out in (('GYR', ('GyrX', 'GyrY', 'GyrZ'), gyros),
                                (accel_msg, ('AccX', 'AccY', 'AccZ'), accels)):
             ts, v = series(msg, n, cols)
@@ -68,7 +69,7 @@ def load_log(path):
     if 'DSF' in log:
         print('  log messages dropped by the board: %d' % log['DSF']['Dp'][-1])
     # past its range a sensor just reads its limit and the rest is lost
-    for n in range(3):
+    for n in range(imus):
         g = np.abs(gyros[n]).max(axis=1)
         a = np.abs(accels[n]).max(axis=1)
         print('  IMU%d peak %4.0f deg/s, %4.1f g; at the limit for %d gyro and %d accel samples' % (
@@ -82,7 +83,10 @@ def load_log(path):
     ekf = [np.interp(grid, att['TimeUS'], np.unwrap(np.radians(att[k])))
            for k in ('Roll', 'Pitch', 'Yaw')]
     meta = {'trim_x': p.get('AHRS_TRIM_X', 0.0), 'trim_y': p.get('AHRS_TRIM_Y', 0.0),
-            'raw_accel': accel_msg == 'ACC'}
+            'raw_accel': accel_msg == 'ACC',
+            # device type of each gyro, from its ID (bits 16-23)
+            'devtypes': [int(p.get(name, 0)) >> 16 & 0xFF
+                         for name in ('INS_GYR_ID', 'INS_GYR2_ID', 'INS_GYR3_ID')][:imus]}
     bridge_holes(grid, gyros, ekf, meta)
     return (grid - grid[0]) / 1e6, gyros, accels, ekf, meta
 
@@ -94,7 +98,9 @@ def bridge_holes(grid, gyros, ekf, meta):
     only the change in attitude, so any error a filter had going into the
     hole is kept"""
     dt = np.diff(grid) / 1e6
-    holes = np.flatnonzero(dt > 3 * np.median(dt)) + 1
+    # samples come in bursts each time the driver reads the IMU's FIFO, so
+    # the gap between bursts is not a hole. Lost log stretches are 100 ms+
+    holes = np.flatnonzero(dt > max(3 * np.median(dt), 0.02)) + 1
     if not len(holes):
         return
     untrim = F.euler_to_dcm(meta['trim_x'], meta['trim_y'], 0)

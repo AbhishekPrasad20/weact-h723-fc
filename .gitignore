@@ -9,3 +9,8 @@
 
 __pycache__/
 *.pyc
+
+# Local KiCad preferences, router logs, and downloaded routing tools
+/pcb/*.kicad_prl
+/pcb/logs/
+/pcb/tools/*.jar

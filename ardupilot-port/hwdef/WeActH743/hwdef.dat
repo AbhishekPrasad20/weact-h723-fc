@@ -1,0 +1,160 @@
+# hw definition file for processing by chibios_hwdef.py
+# for the WeAct MiniSTM32H7xx core board fitted with an STM32H743VIT6,
+# with an LSM6DSO breakout and other modules wired to the headers.
+# Same pin map as WeActH723
+
+MCU STM32H7xx STM32H743xx
+
+# board ID. Unofficial ID for local use, not allocated in
+# Tools/AP_Bootloader/board_types.txt
+APJ_BOARD_ID 7430
+
+# on-board 25MHz crystal
+OSCILLATOR_HZ 25000000
+
+FLASH_SIZE_KB 2048
+
+# bootloader takes the first 128k sector
+FLASH_RESERVE_START_KB 128
+
+# parameters in the last two 128k sectors (14 and 15), so they don't
+# depend on the microSD card
+STORAGE_FLASH_PAGE 14
+define HAL_STORAGE_SIZE 32768
+
+# USB
+PA11 OTG_FS_DM OTG1
+PA12 OTG_FS_DP OTG1
+
+PA13 JTMS-SWDIO SWD
+PA14 JTCK-SWCLK SWD
+
+# order of UARTs (and USB)
+SERIAL_ORDER OTG1 USART1 USART3 USART2 USART6
+
+# USART1 (telem1)
+PA9  USART1_TX USART1
+PA10 USART1_RX USART1
+
+# USART3 (telem2)
+PD8 USART3_TX USART3
+PD9 USART3_RX USART3
+
+# USART2 (GPS1)
+PD5 USART2_TX USART2
+PD6 USART2_RX USART2
+
+# USART6 (RC input, SERIAL4): ELRS receiver
+PC6 USART6_TX USART6
+PC7 USART6_RX USART6
+define DEFAULT_SERIAL4_PROTOCOL SerialProtocol_RCIN
+
+# three LSM6DSO breakouts, each on its own SPI bus so one bad wire or
+# stuck chip can only take out one IMU. All three are on the left
+# header (P2), so the IMUs can sit together on that side
+
+# SPI1 for IMU1
+PA5 SPI1_SCK SPI1
+PA6 SPI1_MISO SPI1
+PA7 SPI1_MOSI SPI1
+PA4 IMU1_CS CS
+
+# SPI2 for IMU2. SPI2 has no clock pin among PC0-PC3, so SCK is PB10.
+# On this 100-pin package PC2 is the PC2_C pad, whose digital side only
+# reaches the pin through an analog switch that is open after reset;
+# boardInit closes it (HAL_BOARD_INIT_HOOK_CALL below). PC3 is the same
+# kind of pad, so MOSI uses the plain PC1 instead
+PB10 SPI2_SCK SPI2
+PC2 SPI2_MISO SPI2
+PC1 SPI2_MOSI SPI2
+PC0 IMU2_CS CS
+define HAL_BOARD_INIT_HOOK_CALL SYSCFG->PMCR &= ~SYSCFG_PMCR_PC2SO;
+
+# SPI4 for IMU3. PE12-PE14 are shared with the WeAct's 0.96" TFT, which
+# has been removed. Don't define PE11 (the TFT's CS) as OUTPUT HIGH:
+# that made IMU3's gyro X/Y 2-3x noisier, with lines at multiples of
+# 200 Hz (tested 2026-11-27). Left to DEFAULTGPIO, IMU3 is clean
+PE12 SPI4_SCK SPI4
+PE13 SPI4_MISO SPI4
+PE14 SPI4_MOSI SPI4
+PE15 IMU3_CS CS
+
+# I2C1 for external baro and compass
+PB8 I2C1_SCL I2C1
+PB9 I2C1_SDA I2C1
+I2C_ORDER I2C1
+
+# on-board microSD slot, for logs
+PC8  SDMMC1_D0 SDMMC1
+PC9  SDMMC1_D1 SDMMC1
+PC10 SDMMC1_D2 SDMMC1
+PC11 SDMMC1_D3 SDMMC1
+PC12 SDMMC1_CK SDMMC1
+PD2  SDMMC1_CMD SDMMC1
+define HAL_OS_FATFS_IO 1
+
+# ADC for an analog power module, enable with BATT_MONITOR=4. On PC4
+# and PC5 (ADC channels 4 and 8) since PC0 and PC1 went to SPI2
+PC4 BATT_VOLTAGE_SENS ADC1 SCALE(1)
+PC5 BATT_CURRENT_SENS ADC1 SCALE(1)
+define HAL_BATT_VOLT_PIN 4
+define HAL_BATT_CURR_PIN 8
+define HAL_BATT_VOLT_SCALE 11.0
+define HAL_BATT_CURR_SCALE 40.0
+
+# on-board blue LED
+PE3 LED0 OUTPUT LOW GPIO(90)
+define AP_NOTIFY_GPIO_LED_1_ENABLED 1
+define AP_NOTIFY_GPIO_LED_1_PIN 90
+define HAL_GPIO_LED_ON 1
+
+# Motors. TIM5 is the ChibiOS system timer, so PA0-PA3 use TIM2
+PB0 TIM3_CH3 TIM3 PWM(1) GPIO(50)
+PB1 TIM3_CH4 TIM3 PWM(2) GPIO(51)
+PA0 TIM2_CH1 TIM2 PWM(3) GPIO(52)
+PA1 TIM2_CH2 TIM2 PWM(4) GPIO(53)
+PA2 TIM2_CH3 TIM2 PWM(5) GPIO(54)
+PA3 TIM2_CH4 TIM2 PWM(6) GPIO(55)
+
+# default to all pins low to avoid ESD issues
+DEFAULTGPIO OUTPUT LOW PULLDOWN
+
+# LSM6DSO, max 10MHz SPI. Kept slow as they are on jumper wires
+SPIDEV lsm6dso   SPI1 DEVID1 IMU1_CS MODE3 1*MHZ 4*MHZ
+SPIDEV lsm6dso_2 SPI2 DEVID1 IMU2_CS MODE3 1*MHZ 4*MHZ
+SPIDEV lsm6dso_3 SPI4 DEVID1 IMU3_CS MODE3 1*MHZ 4*MHZ
+
+# chips flat and facing up, X arrow towards the nose. The 180 degree
+# roll turns the chip's Z up axis into ArduPilot's Z down. IMU2 and
+# IMU3 are assumed to sit the same way as IMU1 until measured. Any that
+# are not fitted are skipped at boot
+IMU ASM330 SPI:lsm6dso   ROTATION_ROLL_180
+IMU ASM330 SPI:lsm6dso_2 ROTATION_ROLL_180
+IMU ASM330 SPI:lsm6dso_3 ROTATION_ROLL_180
+
+# a fourth, virtual IMU (AP_InertialSensor_Merged) that votes the three
+# real ones together every loop: their mean, with one that disagrees too
+# much left out. It is IMU4 in logs. INS_ENABLE_MASK bit 3 switches it.
+define INS_AUX_INSTANCES 1
+define AP_INERTIALSENSOR_MERGED_ENABLED 1
+
+# run an EKF lane on each of the three real IMUs. To fly on the merged
+# IMU, set EK3_IMU_MASK 8 (it alone) or 11 with EK3_PRIMARY 2 (it plus
+# IMU1 and IMU2 as backups)
+define HAL_EKF_IMU_MASK_DEFAULT 7
+
+# one baro, probe the common breakout boards
+BARO BMP280 I2C:0:0x76
+BARO BMP280 I2C:0:0x77
+BARO DPS310 I2C:0:0x76
+BARO DPS310 I2C:0:0x77
+BARO MS5611 I2C:0:0x77
+
+# allow booting without a baro for bench testing. Remove once a baro is
+# connected, as this also skips the baro arming check
+define HAL_BARO_ALLOW_INIT_NO_BARO 1
+
+# probe the i2c bus for all possible external compass types
+define AP_COMPASS_PROBING_ENABLED 1
+define HAL_I2C_INTERNAL_MASK 0
+define HAL_COMPASS_AUTO_ROT_DEFAULT 2

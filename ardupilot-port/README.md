@@ -1,6 +1,6 @@
 # ArduPilot port
 
-The WeAct MiniSTM32H723 port, kept outside ArduPilot. It was built against
+The WeAct MiniSTM32H723 and MiniSTM32H743 ports, kept outside ArduPilot. They build against
 ArduPilot master at the commit in `ARDUPILOT_COMMIT` (5fdd5da, 2026-10-27).
 `tools/sync_port.sh` refreshes this folder from a working ArduPilot clone.
 
@@ -8,7 +8,8 @@ ArduPilot master at the commit in `ARDUPILOT_COMMIT` (5fdd5da, 2026-10-27).
 |---|---|---|
 | `hwdef/WeActH723/` | `libraries/AP_HAL_ChibiOS/hwdef/WeActH723/` | The base board: pins, sensors and the IMU rotations (board ID 7230, internal flash only) |
 | `hwdef/WeActH723-ExtFlash/` | `libraries/AP_HAL_ChibiOS/hwdef/WeActH723-ExtFlash/` | The variant in use (board ID 7231). It adds the 8 MB OSPI flash for extra code space |
-| `bootloaders/` | `Tools/bootloaders/` | Bootloaders for both boards. The firmware build embeds them |
+| `hwdef/WeActH743/` | `libraries/AP_HAL_ChibiOS/hwdef/WeActH743/` | STM32H743VIT6 with up to three LSM6DSOs and internal flash parameter storage (board ID 7430) |
+| `bootloaders/` | `Tools/bootloaders/` | Bootloaders for the three board variants. The firmware build embeds them |
 | `ardupilot-core.patch` | `git apply` in the ArduPilot root | Edits to ArduPilot's own files, listed below |
 
 ## What the patch changes
@@ -19,6 +20,8 @@ ArduPilot master at the commit in `ARDUPILOT_COMMIT` (5fdd5da, 2026-10-27).
 - **Linker fixes for Windows builds:** the mixed internal/external flash layout now links on Windows (`common_mixf.ld`, `chibios_hwdef.py`).
 - **No MCU monitoring on the H723:** it needs ADC3, which on the H72x is a type ChibiOS doesn't support (`STM32H723xx.py`).
 - **Reset handler:** runs `__entry_hook` straight out of reset again, which rebooting into ST's DFU bootloader needs (`system.cpp`).
+- **LSM6DSO:** the ASM330 inertial sensor driver also accepts the LSM6DSO's WHO_AM_I value, `0x6C`.
+- **Merged IMU:** the H743 enables a virtual IMU built from the calibrated readings of at least two physical IMUs.
 
 ## Applying it
 
@@ -36,6 +39,8 @@ cp ../ardupilot-port/bootloaders/* Tools/bootloaders/
 
 The ExtFlash firmware needs the ExtFlash bootloader (board ID 7231) on the
 board first.
+
+For the H743, configure with `./waf configure --board WeActH743`.
 
 ## License
 

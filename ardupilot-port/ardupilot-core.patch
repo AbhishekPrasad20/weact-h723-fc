@@ -246,3 +246,1031 @@ index eabb394..62382f8 100644
  #endif
  
  uint32_t chibios_rand_generate()
+diff --git a/libraries/AP_InertialSensor/AP_InertialSensor.cpp b/libraries/AP_InertialSensor/AP_InertialSensor.cpp
+index 7faf9c5..b58ab9c 100644
+--- a/libraries/AP_InertialSensor/AP_InertialSensor.cpp
++++ b/libraries/AP_InertialSensor/AP_InertialSensor.cpp
+@@ -43,6 +43,7 @@
+ #include "AP_InertialSensor_ADIS16607.h"
+ #include <AP_Scheduler/AP_Scheduler.h>
+ #include "AP_InertialSensor_ZeroOne_FPGA_SCH16T.h"
++#include "AP_InertialSensor_Merged.h"
+ 
+ /* Define INS_TIMING_DEBUG to track down scheduling issues with the main loop.
+  * Output is on the debug console. */
+@@ -1074,7 +1075,8 @@ AP_InertialSensor::init(uint16_t loop_rate)
+     // count number of used sensors
+     uint8_t sensors_used = 0;
+     for (uint8_t i = 0; i < INS_MAX_INSTANCES; i++) {
+-        sensors_used += _use(i);
++        // the merged IMU takes already-filtered data and runs no notches
++        sensors_used += _use(i) && !is_merged_instance(i);
+     }
+ 
+ #if AP_INERTIALSENSOR_HARMONICNOTCH_ENABLED
+@@ -1094,7 +1096,7 @@ AP_InertialSensor::init(uint16_t loop_rate)
+     }
+ 
+     // allocate notches
+-    for (uint8_t i=0; i<get_gyro_count(); i++) {
++    for (uint8_t i=0; i<get_real_gyro_count(); i++) {
+         // only allocate notches for IMUs in use
+         if (_use(i)) {
+             for (auto &notch : harmonic_notches) {
+@@ -1294,6 +1296,14 @@ AP_InertialSensor::detect_backends(void)
+     #error Unrecognised HAL_INS_TYPE setting
+ #endif
+ 
++#if AP_INERTIALSENSOR_MERGED_ENABLED
++    // the merged IMU goes last so the real IMUs keep their instance
++    // numbers. It only registers, in start(), if two or more real IMUs did
++    if (_backend_count > 0) {
++        ADD_BACKEND(AP_InertialSensor_Merged::probe(*this));
++    }
++#endif
++
+     if (_backend_count == 0) {
+ 
+         // no real INS backends avail, lets use an empty substitute to boot ok and get to mavlink
+@@ -1407,9 +1417,32 @@ uint32_t AP_InertialSensor::get_accel_clip_count(uint8_t instance) const
+     if (instance >= get_accel_count()) {
+         return 0;
+     }
++    if (is_merged_instance(instance)) {
++        // it clips whenever an IMU feeding it does: report the worst one
++        uint32_t worst = 0;
++        for (uint8_t i=0; i<get_real_accel_count(); i++) {
++            if (use_accel(i)) {
++                worst = MAX(worst, _accel_clip_count[i]);
++            }
++        }
++        return worst;
++    }
+     return _accel_clip_count[instance];
+ }
+ 
++uint8_t AP_InertialSensor::sample_source(uint8_t instance) const
++{
++    if (!is_merged_instance(instance)) {
++        return instance;
++    }
++    for (uint8_t i=0; i<get_real_gyro_count(); i++) {
++        if (use_gyro(i)) {
++            return i;
++        }
++    }
++    return 0;
++}
++
+ // get_gyro_health_all - return true if all gyros are healthy
+ bool AP_InertialSensor::get_gyro_health_all(void) const
+ {
+@@ -1658,8 +1691,9 @@ failed:
+  */
+ bool AP_InertialSensor::accel_calibrated_ok_all() const
+ {
+-    // check each accelerometer has offsets saved
+-    for (uint8_t i=0; i<get_accel_count(); i++) {
++    // check each accelerometer has offsets saved. The merged IMU has none
++    // of its own: it is made from the calibrated real ones
++    for (uint8_t i=0; i<get_real_accel_count(); i++) {
+         if (!_accel_id_ok[i]) {
+             return false;
+         }
+@@ -1708,7 +1742,9 @@ bool AP_InertialSensor::use_accel(uint8_t instance) const
+ void
+ AP_InertialSensor::_init_gyro()
+ {
+-    uint8_t num_gyros = MIN(get_gyro_count(), INS_MAX_INSTANCES);
++    // the merged IMU is made from calibrated gyros, so it isn't calibrated
++    // itself. It is the last instance, so leaving it out is just a count
++    uint8_t num_gyros = MIN(get_real_gyro_count(), INS_MAX_INSTANCES);
+     Vector3f last_average[INS_MAX_INSTANCES], best_avg[INS_MAX_INSTANCES];
+     Vector3f new_gyro_offset[INS_MAX_INSTANCES];
+     float best_diff[INS_MAX_INSTANCES];
+@@ -1954,6 +1990,11 @@ void AP_InertialSensor::update(void)
+         bool have_zero_accel_error_count = false;
+         bool have_zero_gyro_error_count = false;
+         for (uint8_t i=0; i<INS_MAX_INSTANCES; i++) {
++            if (is_merged_instance(i)) {
++                // it never counts errors, so it would make every real
++                // IMU with any errors look worse than it
++                continue;
++            }
+             if (_accel_healthy[i] && _accel_error_count[i] <= _accel_startup_error_count[i]) {
+                 have_zero_accel_error_count = true;
+             }
+@@ -2273,6 +2314,18 @@ void AP_InertialSensor::set_accel_peak_hold(uint8_t instance, const Vector3f &ac
+ Vector3f AP_InertialSensor::get_vibration_levels(uint8_t instance) const
+ {
+     Vector3f vibe;
++    if (is_merged_instance(instance)) {
++        // it shakes as much as the worst IMU feeding it
++        for (uint8_t i=0; i<get_real_accel_count(); i++) {
++            if (use_accel(i)) {
++                const Vector3f v = get_vibration_levels(i);
++                vibe.x = MAX(vibe.x, v.x);
++                vibe.y = MAX(vibe.y, v.y);
++                vibe.z = MAX(vibe.z, v.z);
++            }
++        }
++        return vibe;
++    }
+     if (instance < INS_VIBRATION_CHECK_INSTANCES) {
+         vibe = _accel_vibe_filter[instance].get();
+         vibe.x = safe_sqrt(vibe.x);
+@@ -2554,7 +2607,8 @@ MAV_RESULT AP_InertialSensor::simple_accel_cal()
+     }
+     last_accel_cal_ms = now;
+ 
+-    uint8_t num_accels = MIN(get_accel_count(), INS_MAX_INSTANCES);
++    // real accels only: the merged IMU is made from calibrated ones
++    uint8_t num_accels = MIN(get_real_accel_count(), INS_MAX_INSTANCES);
+     Vector3f last_average[INS_MAX_INSTANCES];
+     Vector3f new_accel_offset[INS_MAX_INSTANCES];
+     Vector3f saved_offsets[INS_MAX_INSTANCES];
+diff --git a/libraries/AP_InertialSensor/AP_InertialSensor.h b/libraries/AP_InertialSensor/AP_InertialSensor.h
+index a0f1fee..f48eae8 100644
+--- a/libraries/AP_InertialSensor/AP_InertialSensor.h
++++ b/libraries/AP_InertialSensor/AP_InertialSensor.h
+@@ -99,6 +99,7 @@ class AP_InertialSensor : AP_AccelCal_Client
+ {
+     friend class AP_InertialSensor_Backend;
+     friend class FastRateBuffer;
++    friend class AP_InertialSensor_Merged;
+ 
+ public:
+     AP_InertialSensor();
+@@ -209,9 +210,9 @@ public:
+ 
+     // FFT support access
+ #if HAL_GYROFFT_ENABLED
+-    const Vector3f& get_gyro_for_fft(void) const { return _gyro_for_fft[_primary]; }
++    const Vector3f& get_gyro_for_fft(void) const { return _gyro_for_fft[sample_source(_primary)]; }
+     FloatBuffer&  get_raw_gyro_window(uint8_t instance, uint8_t axis) { return _gyro_window[instance][axis]; }
+-    FloatBuffer&  get_raw_gyro_window(uint8_t axis) { return get_raw_gyro_window(_primary, axis); }
++    FloatBuffer&  get_raw_gyro_window(uint8_t axis) { return get_raw_gyro_window(sample_source(_primary), axis); }
+ #if AP_INERTIALSENSOR_HARMONICNOTCH_ENABLED
+     bool has_fft_notch() const;
+ #endif
+@@ -229,6 +230,11 @@ public:
+ 
+     // return a 3D vector defining the position offset of the IMU accelerometer in metres relative to the body frame origin
+     const Vector3f &get_imu_pos_offset(uint8_t instance) const {
++#if AP_INERTIALSENSOR_MERGED_ENABLED
++        if (is_merged_instance(instance)) {
++            return _merged_pos;
++        }
++#endif
+         return _accel_pos(instance);
+     }
+     const Vector3f &get_imu_pos_offset(void) const {
+@@ -284,6 +290,37 @@ public:
+     uint8_t get_first_usable_accel(void) const { return _first_usable_accel; }
+     uint8_t get_first_usable_gyro(void) const { return _first_usable_gyro; }
+ 
++    // the merged IMU (AP_InertialSensor_Merged) is a virtual one made from
++    // the real ones, always the last instance. Is this instance it?
++    bool is_merged_instance(uint8_t instance) const {
++#if AP_INERTIALSENSOR_MERGED_ENABLED
++        return instance == _merged_instance;
++#else
++        return false;
++#endif
++    }
++
++    // number of real gyros and accels, leaving out the merged IMU
++    uint8_t get_real_gyro_count(void) const {
++        const uint8_t n = get_gyro_count();
++        return (n > 0 && is_merged_instance(n - 1)) ? n - 1 : n;
++    }
++    uint8_t get_real_accel_count(void) const {
++        const uint8_t n = get_accel_count();
++        return (n > 0 && is_merged_instance(n - 1)) ? n - 1 : n;
++    }
++
++    // the IMU whose own samples stand in for this one where a real
++    // sensor's raw data is needed (FFT, fast rate loop, notch logging):
++    // itself, or for the merged IMU the first real IMU in use
++    uint8_t sample_source(uint8_t instance) const;
++
++    // true if a real IMU's driver and filters should act as for the
++    // primary: it is the primary, or the primary is the merged IMU it feeds
++    bool runs_as_primary(uint8_t instance) const {
++        return instance == _primary || (is_merged_instance(_primary) && !is_merged_instance(instance));
++    }
++
+     // get the gyro filter rate in Hz
+     uint16_t get_gyro_filter_hz(void) const { return _gyro_filter_cutoff; }
+ 
+@@ -726,6 +763,13 @@ private:
+     // primary instance
+     uint8_t _primary;
+ 
++#if AP_INERTIALSENSOR_MERGED_ENABLED
++    // instance of the merged IMU, INS_MAX_INSTANCES if there is none
++    uint8_t _merged_instance = INS_MAX_INSTANCES;
++    // its position: the centre of the real IMUs it averages
++    Vector3f _merged_pos;
++#endif
++
+     // mask of accels and gyros which we will be actively using
+     // and this should wait for in wait_for_sample()
+     uint8_t _gyro_wait_mask;
+@@ -794,7 +838,8 @@ private:
+     void _acal_event_failure() override;
+ 
+     // Returns AccelCalibrator objects pointer for specified acceleromter
+-    AccelCalibrator* _acal_get_calibrator(uint8_t i) override { return i<get_accel_count()?&(_accel_calibrator[i]):nullptr; }
++    // (the merged IMU is made from calibrated accels, so it isn't calibrated itself)
++    AccelCalibrator* _acal_get_calibrator(uint8_t i) override { return i<get_real_accel_count()?&(_accel_calibrator[i]):nullptr; }
+ 
+     Vector3f _trim_rad;
+     bool _new_trim;
+diff --git a/libraries/AP_InertialSensor/AP_InertialSensor_ASM330.cpp b/libraries/AP_InertialSensor/AP_InertialSensor_ASM330.cpp
+index 0fca219..680e55d 100644
+--- a/libraries/AP_InertialSensor/AP_InertialSensor_ASM330.cpp
++++ b/libraries/AP_InertialSensor/AP_InertialSensor_ASM330.cpp
+@@ -78,7 +78,7 @@ bool AP_InertialSensor_ASM330::hardware_init()
+     dev->set_read_flag(0x80);
+ 
+     const uint8_t whoami = register_read(ASM330_REG_WHO_AM_I);
+-    if (whoami != WHO_AM_I) {
++    if (whoami != WHO_AM_I && whoami != WHO_AM_I_LSM6DSO) {
+         DEV_PRINTF("ASM330: unexpected acc/gyro WHOAMI 0x%x\n", whoami);
+         return false;
+     }
+diff --git a/libraries/AP_InertialSensor/AP_InertialSensor_ASM330_registers.h b/libraries/AP_InertialSensor/AP_InertialSensor_ASM330_registers.h
+index d816d5d..fecca47 100644
+--- a/libraries/AP_InertialSensor/AP_InertialSensor_ASM330_registers.h
++++ b/libraries/AP_InertialSensor/AP_InertialSensor_ASM330_registers.h
+@@ -3,6 +3,7 @@
+ 
+ // WHOAMI values
+ #define WHO_AM_I    0x6B
++#define WHO_AM_I_LSM6DSO 0x6C  // LSM6DSO uses the same register map
+ 
+ // ODR
+ #define ODR_POWER_DOWN  (0x0 << 4)
+diff --git a/libraries/AP_InertialSensor/AP_InertialSensor_Backend.cpp b/libraries/AP_InertialSensor/AP_InertialSensor_Backend.cpp
+index 1f129bb..dd13579 100644
+--- a/libraries/AP_InertialSensor/AP_InertialSensor_Backend.cpp
++++ b/libraries/AP_InertialSensor/AP_InertialSensor_Backend.cpp
+@@ -245,7 +245,7 @@ Vector3f AP_InertialSensor_Backend::apply_gyro_filters(const uint8_t instance, c
+         // currently active IMU we reset the inactive notch filters so
+         // that if we switch IMUs we're not left with old data
+         if (!notch.params.hasOption(HarmonicNotchFilterParams::Options::EnableOnAllIMUs) &&
+-            instance != _imu._primary) {
++            !_imu.runs_as_primary(instance)) {
+             inactive = true;
+         }
+         if (inactive) {
+@@ -492,7 +492,7 @@ void AP_InertialSensor_Backend::log_gyro_raw(uint8_t instance, const uint64_t sa
+     }
+ 
+ #if AP_AHRS_ENABLED
+-    const bool log_because_primary_gyro = _imu.raw_logging_option_set(AP_InertialSensor::RAW_LOGGING_OPTION::PRIMARY_GYRO_ONLY) && (instance == _imu._primary);
++    const bool log_because_primary_gyro = _imu.raw_logging_option_set(AP_InertialSensor::RAW_LOGGING_OPTION::PRIMARY_GYRO_ONLY) && _imu.runs_as_primary(instance);
+ #else
+     const bool log_because_primary_gyro = false;
+ #endif
+@@ -852,7 +852,7 @@ void AP_InertialSensor_Backend::update_primary()
+     // timing changes need to be made in the bus thread in order to take effect which is
+     // why they are actioned here. Currently the primary gyro and  primary accel can never
+     // be different for a particular IMU
+-    const bool is_new_primary = (gyro_instance == _imu._primary);
++    const bool is_new_primary = _imu.runs_as_primary(gyro_instance);
+     uint32_t now_us = AP_HAL::micros();
+     if (is_primary != is_new_primary
+         || AP_HAL::timeout_expired(last_primary_update_us, now_us, PRIMARY_UPDATE_TIMEOUT_US)) {
+diff --git a/libraries/AP_InertialSensor/AP_InertialSensor_Logging.cpp b/libraries/AP_InertialSensor/AP_InertialSensor_Logging.cpp
+index a86ad4e..0807a29 100644
+--- a/libraries/AP_InertialSensor/AP_InertialSensor_Logging.cpp
++++ b/libraries/AP_InertialSensor/AP_InertialSensor_Logging.cpp
+@@ -196,7 +196,7 @@ void AP_InertialSensor::write_notch_log_messages() const
+ 
+         // ask the HarmonicNotchFilter object for primary gyro to
+         // log the actual notch centers
+-        notch.filter[_primary].log_notch_centers(i, now_us);
++        notch.filter[sample_source(_primary)].log_notch_centers(i, now_us);
+     }
+ }
+ #endif  // AP_INERTIALSENSOR_HARMONICNOTCH_ENABLED
+diff --git a/libraries/AP_InertialSensor/AP_InertialSensor_config.h b/libraries/AP_InertialSensor/AP_InertialSensor_config.h
+index 374e613..b536088 100644
+--- a/libraries/AP_InertialSensor/AP_InertialSensor_config.h
++++ b/libraries/AP_InertialSensor/AP_InertialSensor_config.h
+@@ -45,3 +45,10 @@
+ #ifndef AP_INERTIALSENSOR_RST_ENABLED
+ #define AP_INERTIALSENSOR_RST_ENABLED 0
+ #endif // AP_INERTIALSENSOR_RST_ENABLED
++
++// a virtual IMU, registered after the real ones, that votes them together
++// (AP_InertialSensor_Merged). It needs a spare instance, so boards that
++// enable it also set INS_AUX_INSTANCES
++#ifndef AP_INERTIALSENSOR_MERGED_ENABLED
++#define AP_INERTIALSENSOR_MERGED_ENABLED 0
++#endif
+diff --git a/libraries/AP_InertialSensor/FastRateBuffer.cpp b/libraries/AP_InertialSensor/FastRateBuffer.cpp
+index 7804d41..3630632 100644
+--- a/libraries/AP_InertialSensor/FastRateBuffer.cpp
++++ b/libraries/AP_InertialSensor/FastRateBuffer.cpp
+@@ -76,7 +76,9 @@ bool AP_InertialSensor::is_rate_loop_gyro_enabled(uint8_t instance) const
+     if (!fast_rate_buffer_enabled || fast_rate_buffer == nullptr) {
+         return false;
+     }
+-    return fast_rate_buffer->use_rate_loop_gyro_samples() && instance == AP::ahrs().get_primary_gyro_index();
++    // the merged IMU has no samples of its own at gyro rate, so when it is
++    // the primary the rate loop takes them from one real IMU feeding it
++    return fast_rate_buffer->use_rate_loop_gyro_samples() && instance == sample_source(AP::ahrs().get_primary_gyro_index());
+ }
+ 
+ // whether or not to use the dynamic fifo
+diff --git a/libraries/AP_NavEKF3/AP_NavEKF3.cpp b/libraries/AP_NavEKF3/AP_NavEKF3.cpp
+index bb96406..5ae2b5c 100644
+--- a/libraries/AP_NavEKF3/AP_NavEKF3.cpp
++++ b/libraries/AP_NavEKF3/AP_NavEKF3.cpp
+@@ -829,8 +829,9 @@ bool NavEKF3::InitialiseFilter(void)
+         }
+         num_cores = 0;
+ 
+-        // count IMUs from mask
+-        for (uint8_t i=0; i<INS_MAX_INSTANCES; i++) {
++        // count IMUs from mask. With more IMUs than cores (a merged IMU
++        // makes four) only the first MAX_EKF_CORES in the mask get one
++        for (uint8_t i=0; i<INS_MAX_INSTANCES && num_cores < MAX_EKF_CORES; i++) {
+             if (_imuMask & (1U<<i)) {
+                 coreSetupRequired[num_cores] = true;
+                 coreImuIndex[num_cores] = i;
+diff --git a/libraries/AP_InertialSensor/AP_InertialSensor_Merged.cpp b/libraries/AP_InertialSensor/AP_InertialSensor_Merged.cpp
+new file mode 100644
+index 0000000..7871a69
+--- /dev/null
++++ b/libraries/AP_InertialSensor/AP_InertialSensor_Merged.cpp
+@@ -0,0 +1,527 @@
++/*
++   This program is free software: you can redistribute it and/or modify
++   it under the terms of the GNU General Public License as published by
++   the Free Software Foundation, either version 3 of the License, or
++   (at your option) any later version.
++
++   This program is distributed in the hope that it will be useful,
++   but WITHOUT ANY WARRANTY; without even the implied warranty of
++   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++   GNU General Public License for more details.
++
++   You should have received a copy of the GNU General Public License
++   along with this program.  If not, see <http://www.gnu.org/licenses/>.
++ */
++/*
++  virtual IMU that votes the real IMUs together, see the header
++ */
++#include "AP_InertialSensor_Merged.h"
++
++#if AP_INERTIALSENSOR_MERGED_ENABLED
++
++#include <AP_HAL/AP_HAL.h>
++#include <AP_Math/AP_Math.h>
++#include <AP_Logger/AP_Logger.h>
++#include <GCS_MAVLink/GCS.h>
++
++#ifndef MASK_LOG_ANY
++#define MASK_LOG_ANY 0xFFFF
++#endif
++
++// an IMU further from the median than this many times the usual spread is voted out
++static constexpr float VOTE_THRESHOLD = 6.0f;
++
++// seconds over which the usual spread is tracked. Voting waits this long
++// after start-up or a calibration, while the spread settles
++static constexpr float SPREAD_TIME_S = 1.0f;
++
++// noise estimate: each pair's offset is its mean over about this long, so
++// slower changes count as bias and faster ones as noise
++static constexpr float OFFSET_TIME_S = 1.0f;
++// the noise is averaged over about this long
++static constexpr float NOISE_TIME_S = 10.0f;
++// and the weights stay equal for this long after start-up or a calibration
++static constexpr float NOISE_SETTLE_S = 2.0f;
++// no IMU is taken as quieter than this fraction of the median IMU's noise
++// variance, so one that has frozen (and looks noiseless) can get at most
++// twice the median IMU's weight
++static constexpr float MIN_VAR_RATIO = 0.5f;
++
++// device type in the merged IMU's ID (INSn_GYR_ID, INSn_ACC_ID). Not an
++// upstream value: chosen well clear of the real sensors' numbers
++static constexpr uint8_t DEVTYPE_INS_MERGED = 0xF0;
++
++// median of n values (n is small), sorting them in place
++static float median(float *v, uint8_t n)
++{
++    for (uint8_t i = 1; i < n; i++) {
++        const float t = v[i];
++        uint8_t j = i;
++        while (j > 0 && v[j-1] > t) {
++            v[j] = v[j-1];
++            j--;
++        }
++        v[j] = t;
++    }
++    return (n & 1) ? v[n/2] : 0.5f * (v[n/2 - 1] + v[n/2]);
++}
++
++AP_InertialSensor_Backend *AP_InertialSensor_Merged::probe(AP_InertialSensor &imu)
++{
++    return NEW_NOTHROW AP_InertialSensor_Merged(imu);
++}
++
++void AP_InertialSensor_Merged::start()
++{
++    // backends start in probe order and this one is probed last, so every
++    // real IMU has registered by now
++    const uint8_t num_real = _imu.get_gyro_count();
++    if (num_real < 2 || _imu.get_accel_count() != num_real) {
++        // nothing to merge, or gyros and accels that don't pair up into IMUs
++        return;
++    }
++
++    // the merged data is only as fresh as the slowest real IMU
++    uint16_t rate_hz = UINT16_MAX;
++    for (uint8_t i = 0; i < num_real; i++) {
++        rate_hz = MIN(rate_hz, _imu.get_gyro_rate_hz(i));
++    }
++
++    const uint32_t devid = AP_HAL::Device::make_bus_id(AP_HAL::Device::BUS_TYPE_UNKNOWN, 0, 0, DEVTYPE_INS_MERGED);
++    if (!_imu.register_gyro(gyro_instance, rate_hz, devid) ||
++        !_imu.register_accel(accel_instance, rate_hz, devid)) {
++        return;
++    }
++    _imu._merged_instance = gyro_instance;
++}
++
++// index of the pair of real IMUs i < j
++uint8_t AP_InertialSensor_Merged::Noise::pair(uint8_t i, uint8_t j)
++{
++    return i * (2 * MAX_REAL - i - 1) / 2 + (j - i - 1);
++}
++
++void AP_InertialSensor_Merged::Noise::reset()
++{
++    for (uint8_t p = 0; p < MAX_PAIRS; p++) {
++        _loops[p] = 0;
++    }
++}
++
++Vector3f AP_InertialSensor_Merged::Noise::noise(uint8_t i) const
++{
++    return Vector3f{sqrtf(MAX(_var[i].x, 0.0f)), sqrtf(MAX(_var[i].y, 0.0f)), sqrtf(MAX(_var[i].z, 0.0f))};
++}
++
++void AP_InertialSensor_Merged::Noise::update(const Vector3f *x, uint8_t num_real, uint8_t mask, float alpha_mean, float alpha_var, uint16_t settle_loops)
++{
++    num_real = MIN(num_real, MAX_REAL);
++    uint8_t n = 0;
++    bool settled = true;
++    for (uint8_t i = 0; i < num_real; i++) {
++        if (!(mask & (1U << i))) {
++            continue;
++        }
++        n++;
++        for (uint8_t j = i + 1; j < num_real; j++) {
++            if (!(mask & (1U << j))) {
++                continue;
++            }
++            const uint8_t p = pair(i, j);
++            const Vector3f d = x[i] - x[j];
++            if (_loops[p] == 0) {
++                _diff_mean[p] = d;
++                _diff_var[p].zero();
++            } else {
++                _diff_mean[p] += (d - _diff_mean[p]) * alpha_mean;
++                const Vector3f e = d - _diff_mean[p];
++                for (uint8_t a = 0; a < 3; a++) {
++                    _diff_var[p][a] += alpha_var * (sq(e[a]) - _diff_var[p][a]);
++                }
++            }
++            if (_loops[p] < settle_loops) {
++                _loops[p]++;
++                settled = false;
++            }
++        }
++    }
++
++    for (uint8_t i = 0; i < MAX_REAL; i++) {
++        _weight[i].zero();
++    }
++    if (n < 3 || !settled) {
++        // two IMUs can't be told apart, and early on the estimate is rough
++        for (uint8_t i = 0; i < num_real; i++) {
++            if (mask & (1U << i)) {
++                _weight[i] = Vector3f{1, 1, 1} / n;
++                _var[i].zero();
++            }
++        }
++        return;
++    }
++
++    // var(i) = (sum of i's pair variances - all pairs' sum / (n-1)) / (n-2)
++    Vector3f all_pairs;
++    for (uint8_t i = 0; i < num_real; i++) {
++        for (uint8_t j = i + 1; j < num_real; j++) {
++            if ((mask & (1U << i)) && (mask & (1U << j))) {
++                all_pairs += _diff_var[pair(i, j)];
++            }
++        }
++    }
++    for (uint8_t i = 0; i < num_real; i++) {
++        if (!(mask & (1U << i))) {
++            continue;
++        }
++        Vector3f own;
++        for (uint8_t j = 0; j < num_real; j++) {
++            if (j != i && (mask & (1U << j))) {
++                own += _diff_var[i < j ? pair(i, j) : pair(j, i)];
++            }
++        }
++        _var[i] = (own - all_pairs / (n - 1)) / (n - 2);
++    }
++
++    // inverse variance weights, per axis
++    for (uint8_t a = 0; a < 3; a++) {
++        float v[MAX_REAL];
++        uint8_t k = 0;
++        for (uint8_t i = 0; i < num_real; i++) {
++            if (mask & (1U << i)) {
++                v[k++] = _var[i][a];
++            }
++        }
++        const float min_var = MIN_VAR_RATIO * median(v, k);
++        float sum = 0;
++        if (min_var > 0 && !isinf(min_var)) {
++            for (uint8_t i = 0; i < num_real; i++) {
++                if (mask & (1U << i)) {
++                    _weight[i][a] = 1.0f / MAX(_var[i][a], min_var);
++                    sum += _weight[i][a];
++                }
++            }
++        }
++        for (uint8_t i = 0; i < num_real; i++) {
++            if (mask & (1U << i)) {
++                _weight[i][a] = is_positive(sum) ? _weight[i][a] / sum : 1.0f / n;
++            }
++        }
++    }
++}
++
++// mean of n vectors weighted per axis by w, leaving out index skip (or -1)
++static Vector3f weighted_mean(const Vector3f *x, const Vector3f *w, uint8_t n, int8_t skip)
++{
++    Vector3f out;
++    for (uint8_t a = 0; a < 3; a++) {
++        float sum = 0, wsum = 0, plain = 0;
++        uint8_t count = 0;
++        for (uint8_t i = 0; i < n; i++) {
++            if (i == skip) {
++                continue;
++            }
++            sum += w[i][a] * x[i][a];
++            wsum += w[i][a];
++            plain += x[i][a];
++            count++;
++        }
++        out[a] = is_positive(wsum) ? sum / wsum : plain / MAX(count, 1);
++    }
++    return out;
++}
++
++/*
++  merge n vectors: their weighted mean, or if the one furthest from the
++  median is more than VOTE_THRESHOLD times the usual spread away, the
++  weighted mean of the rest
++ */
++Vector3f AP_InertialSensor_Merged::Vote::merge(const Vector3f *x, const Vector3f *w, uint8_t n, float alpha, uint16_t settle_loops, int8_t &voted_out)
++{
++    voted_out = -1;
++    if (n < 3) {
++        // with two IMUs there is no telling which one is wrong
++        reset();
++        return weighted_mean(x, w, n, -1);
++    }
++
++    // per-axis median, and how far each IMU is from it
++    Vector3f med;
++    for (uint8_t axis = 0; axis < 3; axis++) {
++        float v[INS_MAX_INSTANCES];
++        for (uint8_t i = 0; i < n; i++) {
++            v[i] = x[i][axis];
++        }
++        med[axis] = median(v, n);
++    }
++    float dist[INS_MAX_INSTANCES], sorted[INS_MAX_INSTANCES];
++    uint8_t worst = 0;
++    for (uint8_t i = 0; i < n; i++) {
++        dist[i] = (x[i] - med).length();
++        sorted[i] = dist[i];
++        if (dist[i] > dist[worst]) {
++            worst = i;
++        }
++    }
++    // the median distance is how far apart the IMUs usually are. One bad
++    // IMU can't raise it, as it only changes the largest distance
++    const float usual = median(sorted, n);
++
++    if (_loops >= settle_loops &&
++        dist[worst] > MAX(VOTE_THRESHOLD * sqrtf(_spread_sq), _floor)) {
++        voted_out = worst;
++    }
++    const Vector3f out = weighted_mean(x, w, n, voted_out);
++
++    // this loop was judged on the spread so far; now add it in
++    if (_loops == 0) {
++        _spread_sq = sq(usual);
++    } else {
++        _spread_sq += alpha * (sq(usual) - _spread_sq);
++    }
++    if (_loops < settle_loops) {
++        _loops++;
++    }
++    return out;
++}
++
++/*
++  called by the front end after every real IMU has published this loop
++ */
++bool AP_InertialSensor_Merged::update()
++{
++    if (gyro_instance >= INS_MAX_INSTANCES || accel_instance >= INS_MAX_INSTANCES) {
++        return false;
++    }
++    if (has_been_killed(gyro_instance)) {
++        _imu._gyro_healthy[gyro_instance] = false;
++        _imu._accel_healthy[accel_instance] = false;
++        return true;
++    }
++
++    // during a calibration the real IMUs publish uncorrected data that
++    // differ by their offsets: average them without voting, and let the
++    // spread settle again afterwards
++    if (_imu.calibrating()) {
++        _gyro_vote.reset();
++        _delta_angle_vote.reset();
++        _accel_vote.reset();
++        _delta_velocity_vote.reset();
++        _gyro_noise.reset();
++        _accel_noise.reset();
++    }
++
++    const uint16_t loop_hz = MAX(get_loop_rate_hz(), 1U);
++    const float alpha = 1.0f / (SPREAD_TIME_S * loop_hz);
++    const uint16_t settle_loops = uint16_t(SPREAD_TIME_S * loop_hz);
++    const float alpha_offset = 1.0f / (OFFSET_TIME_S * loop_hz);
++    const float alpha_noise = 1.0f / (NOISE_TIME_S * loop_hz);
++    const uint16_t noise_settle_loops = uint16_t(NOISE_SETTLE_S * loop_hz);
++    // the real IMUs are the instances before this one
++    const uint8_t num_real = MIN(gyro_instance, MAX_REAL);
++
++    Vector3f v[INS_MAX_INSTANCES], w[INS_MAX_INSTANCES];
++    uint8_t idx[INS_MAX_INSTANCES];
++    uint8_t n, mask;
++    int8_t out;
++
++    // filtered gyro, what the rate controller flies on
++    int8_t gyro_out = -1;
++    float temperature = 0;
++    mask = 0;
++    for (uint8_t i = 0; i < num_real; i++) {
++        if (_imu.use_gyro(i)) {
++            mask |= 1U << i;
++            temperature += _imu._temperature[i];
++        }
++    }
++    _gyro_noise.update(_imu._gyro, num_real, mask, alpha_offset, alpha_noise, noise_settle_loops);
++    n = 0;
++    for (uint8_t i = 0; i < num_real; i++) {
++        if (mask & (1U << i)) {
++            idx[n] = i;
++            w[n] = _gyro_noise.weight(i);
++            v[n++] = _imu._gyro[i];
++        }
++    }
++    if (n > 0) {
++        _imu._gyro[gyro_instance] = _gyro_vote.merge(v, w, n, alpha, settle_loops, out);
++        gyro_out = out < 0 ? -1 : idx[out];
++        _imu._gyro_healthy[gyro_instance] = true;
++        _imu._temperature[gyro_instance] = temperature / n;
++    } else {
++        _imu._gyro_healthy[gyro_instance] = false;
++    }
++
++    // delta angle, what the EKF uses. Merged as rates, since an IMU whose
++    // samples came late can cover a different time than the others
++    float dt_sum = 0;
++    n = 0;
++    for (uint8_t i = 0; i < num_real; i++) {
++        if ((mask & (1U << i)) && _imu._delta_angle_valid[i] && is_positive(_imu._delta_angle_dt[i])) {
++            w[n] = _gyro_noise.weight(i);
++            v[n++] = _imu._delta_angle[i] / _imu._delta_angle_dt[i];
++            dt_sum += _imu._delta_angle_dt[i];
++        }
++    }
++    if (n > 0) {
++        const float dt = dt_sum / n;
++        _imu._delta_angle[gyro_instance] = _delta_angle_vote.merge(v, w, n, alpha, settle_loops, out) * dt;
++        _imu._delta_angle_dt[gyro_instance] = dt;
++        _imu._delta_angle_valid[gyro_instance] = true;
++    }
++
++    // filtered accel
++    int8_t accel_out = -1;
++    mask = 0;
++    for (uint8_t i = 0; i < num_real; i++) {
++        if (_imu.use_accel(i)) {
++            mask |= 1U << i;
++        }
++    }
++    _accel_noise.update(_imu._accel, num_real, mask, alpha_offset, alpha_noise, noise_settle_loops);
++    Vector3f pos;
++    float pos_weight = 0;
++    n = 0;
++    for (uint8_t i = 0; i < num_real; i++) {
++        if (mask & (1U << i)) {
++            idx[n] = i;
++            w[n] = _accel_noise.weight(i);
++            v[n++] = _imu._accel[i];
++            const float wi = (w[n-1].x + w[n-1].y + w[n-1].z) / 3;
++            pos += _imu.get_imu_pos_offset(i) * wi;
++            pos_weight += wi;
++        }
++    }
++    if (n > 0) {
++        _imu._accel[accel_instance] = _accel_vote.merge(v, w, n, alpha, settle_loops, out);
++        accel_out = out < 0 ? -1 : idx[out];
++        _imu._accel_healthy[accel_instance] = true;
++        // the weighted mean of accels at several points on a rigid body is
++        // the accel at their weighted centre, so that is where the merged
++        // IMU sits (taking each IMU's weight as its mean over the axes)
++        if (is_positive(pos_weight)) {
++            _imu._merged_pos = pos / pos_weight;
++        }
++    } else {
++        _imu._accel_healthy[accel_instance] = false;
++    }
++
++    // delta velocity
++    dt_sum = 0;
++    n = 0;
++    for (uint8_t i = 0; i < num_real; i++) {
++        if ((mask & (1U << i)) && _imu._delta_velocity_valid[i] && is_positive(_imu._delta_velocity_dt[i])) {
++            w[n] = _accel_noise.weight(i);
++            v[n++] = _imu._delta_velocity[i] / _imu._delta_velocity_dt[i];
++            dt_sum += _imu._delta_velocity_dt[i];
++        }
++    }
++    if (n > 0) {
++        const float dt = dt_sum / n;
++        _imu._delta_velocity[accel_instance] = _delta_velocity_vote.merge(v, w, n, alpha, settle_loops, out) * dt;
++        _imu._delta_velocity_dt[accel_instance] = dt;
++        _imu._delta_velocity_valid[accel_instance] = true;
++    }
++
++    track_votes(num_real, gyro_out, accel_out);
++#if HAL_LOGGING_ENABLED
++    write_log(num_real);
++#endif
++    return true;
++}
++
++#if HAL_LOGGING_ENABLED
++/*
++  log each real IMU's weights in the merged one, its noise and how often it
++  was voted out, at 10 Hz
++ */
++void AP_InertialSensor_Merged::write_log(uint8_t num_real)
++{
++    const uint32_t now_ms = AP_HAL::millis();
++    if (now_ms - _last_log_ms < 100) {
++        return;
++    }
++    _last_log_ms = now_ms;
++    AP_Logger *logger = AP_Logger::get_singleton();
++    const bool log = logger != nullptr && logger->should_log(MASK_LOG_ANY);
++    const uint64_t now_us = AP_HAL::micros64();
++    for (uint8_t i = 0; i < num_real; i++) {
++        if (log) {
++            const Vector3f &gw = _gyro_noise.weight(i);
++            const Vector3f &aw = _accel_noise.weight(i);
++            const Vector3f gn = _gyro_noise.noise(i);
++            const Vector3f an = _accel_noise.noise(i);
++            // @LoggerMessage: MRG
++            // @Description: Each real IMU's part in the merged IMU
++            // @Field: TimeUS: Time since system startup
++            // @Field: I: real IMU instance
++            // @Field: GWX: gyro weight, X axis (the weights of all IMUs sum to 1)
++            // @Field: GWY: gyro weight, Y axis
++            // @Field: GWZ: gyro weight, Z axis
++            // @Field: AWX: accel weight, X axis
++            // @Field: AWY: accel weight, Y axis
++            // @Field: AWZ: accel weight, Z axis
++            // @Field: GN: gyro noise (rms, mean over the axes; 0 while unknown)
++            // @Field: AN: accel noise (rms, mean over the axes; 0 while unknown)
++            // @Field: GO: loops the gyro was voted out since the last message
++            // @Field: AO: loops the accel was voted out since the last message
++            logger->Write("MRG", "TimeUS,I,GWX,GWY,GWZ,AWX,AWY,AWZ,GN,AN,GO,AO",
++                          "s#------ko--",
++                          "F-------00--",
++                          "QBffffffffHH",
++                          now_us, i,
++                          gw.x, gw.y, gw.z, aw.x, aw.y, aw.z,
++                          degrees((gn.x + gn.y + gn.z) / 3),
++                          (an.x + an.y + an.z) / 3,
++                          _gyro_out_count[i], _accel_out_count[i]);
++        }
++        _gyro_out_count[i] = 0;
++        _accel_out_count[i] = 0;
++    }
++}
++#endif
++
++/*
++  tell the GCS when a real IMU has been voted out of the merged one for a
++  net second, and when it has been back in for as long, so a failing sensor
++  doesn't go unnoticed
++ */
++void AP_InertialSensor_Merged::track_votes(uint8_t num_real, int8_t gyro_out, int8_t accel_out)
++{
++    const uint16_t one_second = MAX(get_loop_rate_hz(), 1U);
++    for (uint8_t i = 0; i < num_real; i++) {
++        const uint8_t bit = 1U << i;
++        if (i == gyro_out && _gyro_out_count[i] < UINT16_MAX) {
++            _gyro_out_count[i]++;
++        }
++        if (i == accel_out && _accel_out_count[i] < UINT16_MAX) {
++            _accel_out_count[i]++;
++        }
++        if (i == gyro_out || i == accel_out) {
++            if (_out_score[i] < one_second) {
++                _out_score[i]++;
++            }
++        } else if (_out_score[i] > 0) {
++            _out_score[i]--;
++        }
++        if (!(_reported_out_mask & bit) && _out_score[i] >= one_second) {
++            _reported_out_mask |= bit;
++            GCS_SEND_TEXT(MAV_SEVERITY_WARNING, "IMU%u voted out of merged IMU%u", unsigned(i + 1), unsigned(gyro_instance + 1));
++        } else if ((_reported_out_mask & bit) && _out_score[i] == 0) {
++            _reported_out_mask &= ~bit;
++            GCS_SEND_TEXT(MAV_SEVERITY_INFO, "IMU%u back in merged IMU%u", unsigned(i + 1), unsigned(gyro_instance + 1));
++        }
++    }
++}
++
++float AP_InertialSensor_Merged::gyro_bias_limit_rads() const
++{
++    return _imu.get_gyro_bias_limit_rads(0);
++}
++
++float AP_InertialSensor_Merged::gyro_bias_init_dps() const
++{
++    return _imu.get_gyro_bias_init_dps(0);
++}
++
++#endif  // AP_INERTIALSENSOR_MERGED_ENABLED
+diff --git a/libraries/AP_InertialSensor/AP_InertialSensor_Merged.h b/libraries/AP_InertialSensor/AP_InertialSensor_Merged.h
+new file mode 100644
+index 0000000..4a9efcc
+--- /dev/null
++++ b/libraries/AP_InertialSensor/AP_InertialSensor_Merged.h
+@@ -0,0 +1,133 @@
++/*
++   This program is free software: you can redistribute it and/or modify
++   it under the terms of the GNU General Public License as published by
++   the Free Software Foundation, either version 3 of the License, or
++   (at your option) any later version.
++
++   This program is distributed in the hope that it will be useful,
++   but WITHOUT ANY WARRANTY; without even the implied warranty of
++   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++   GNU General Public License for more details.
++
++   You should have received a copy of the GNU General Public License
++   along with this program.  If not, see <http://www.gnu.org/licenses/>.
++ */
++/*
++  A virtual IMU made from the real ones. Every loop it takes what the real
++  IMUs have just published (filtered gyro and accel, delta angle and delta
++  velocity) and outputs their weighted mean. Each IMU's noise is measured
++  on each axis from how much the pairs of IMUs differ (the three-cornered
++  hat), and each is weighted by 1/noise^2. With equally good IMUs that is
++  the plain mean, about 1/sqrt(3) of one IMU's noise, and an IMU that has
++  turned noisy fades out instead of dragging the others down.
++
++  On top of that, if one IMU disagrees with the others by much more than
++  they usually disagree, it is voted out for that loop and the rest are
++  averaged, so a glitching or dead IMU doesn't drag the result with it.
++  The weights and votes are logged as MRG at 10 Hz.
++
++  It registers after every real IMU, so it is always the last instance
++  (IMU4 with three real IMUs) and the real ones keep their numbers. The EKF
++  treats it like any IMU: with its bit in EK3_IMU_MASK the vehicle flies on
++  it, otherwise it is only computed and logged. Its probe is the one after
++  the hwdef's IMUs, so INS_ENABLE_MASK can switch it off.
++ */
++#pragma once
++
++#include "AP_InertialSensor_config.h"
++
++#if AP_INERTIALSENSOR_MERGED_ENABLED
++
++#include "AP_InertialSensor_Backend.h"
++
++class AP_InertialSensor_Merged : public AP_InertialSensor_Backend
++{
++public:
++    using AP_InertialSensor_Backend::AP_InertialSensor_Backend;
++
++    static AP_InertialSensor_Backend *probe(AP_InertialSensor &imu);
++
++    void start() override;
++    bool update() override;
++
++    // the merged gyro's bias is the mean of the real ones', so it has their limits
++    float gyro_bias_limit_rads() const override;
++    float gyro_bias_init_dps() const override;
++
++private:
++    static constexpr uint8_t MAX_REAL = INS_MAX_INSTANCES - 1;
++
++    // each real IMU's noise per axis, for weighting. With independent
++    // noise, var(a-b) = var(a) + var(b): from three or more IMUs the pairs'
++    // variances can be solved for each IMU's own. Each pair's slowly
++    // changing offset (bias) is removed first, so only noise counts
++    class Noise {
++    public:
++        // x[i] for the real IMUs whose bit is in mask
++        void update(const Vector3f *x, uint8_t num_real, uint8_t mask, float alpha_mean, float alpha_var, uint16_t settle_loops);
++
++        // weight of real IMU i, per axis, summing to 1 over the IMUs in the
++        // last update's mask. Equal until the noise is known
++        const Vector3f &weight(uint8_t i) const { return _weight[i]; }
++        // rms noise of real IMU i, per axis (0 while unknown)
++        Vector3f noise(uint8_t i) const;
++
++        void reset();
++
++    private:
++        static constexpr uint8_t MAX_PAIRS = MAX_REAL > 1 ? MAX_REAL * (MAX_REAL - 1) / 2 : 1;
++        static uint8_t pair(uint8_t i, uint8_t j);
++
++        Vector3f _diff_mean[MAX_PAIRS];   // slow mean of each pair's difference
++        Vector3f _diff_var[MAX_PAIRS];    // variance of the difference about it
++        uint16_t _loops[MAX_PAIRS] {};    // loops seen, capped at the settle time
++        Vector3f _var[MAX_REAL];
++        Vector3f _weight[MAX_REAL];
++    };
++
++    // one merged quantity, e.g. the filtered gyro. Tracks how far apart the
++    // IMUs usually are, to judge when one is too far out
++    class Vote {
++    public:
++        explicit Vote(float floor) : _floor(floor) {}
++
++        // weighted mean of n vectors, w[k] per axis. voted_out is the index
++        // of the one left out, or -1
++        Vector3f merge(const Vector3f *x, const Vector3f *w, uint8_t n, float alpha, uint16_t settle_loops, int8_t &voted_out);
++
++        void reset() { _loops = 0; }
++
++    private:
++        // never vote out an IMU closer than this, whatever the usual spread
++        const float _floor;
++        // running mean of the squared usual disagreement
++        float _spread_sq = 0;
++        // loops seen since a reset, capped at the settle time
++        uint16_t _loops = 0;
++    };
++
++    // gyro weights come from the filtered gyro and also weight the delta
++    // angles, and likewise for the accels, so both streams agree
++    Noise _gyro_noise;
++    Noise _accel_noise;
++
++    Vote _gyro_vote{radians(0.1f)};
++    Vote _delta_angle_vote{radians(0.1f)};
++    Vote _accel_vote{0.05f};
++    Vote _delta_velocity_vote{0.05f};
++
++    // net loops each real IMU has been voted out (up when out, down when in),
++    // and which IMUs we have told the GCS are out
++    uint16_t _out_score[INS_MAX_INSTANCES] {};
++    uint8_t _reported_out_mask = 0;
++
++    // loops each real IMU was voted out since the last MRG message
++    uint16_t _gyro_out_count[MAX_REAL] {};
++    uint16_t _accel_out_count[MAX_REAL] {};
++    uint32_t _last_log_ms = 0;
++
++    void track_votes(uint8_t num_real, int8_t gyro_out, int8_t accel_out);
++    void write_log(uint8_t num_real);
++};
++
++#endif  // AP_INERTIALSENSOR_MERGED_ENABLED
